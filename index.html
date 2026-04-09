@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harrat Lunayyir — Magma Sync</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #07090f;
+  color: #e2eaf8;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: #0c1220;
+  border-bottom: 2px solid #223350;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.logo { font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; }
+.logo em { font-style: normal; color: #f0621a; }
+.hud { font-family: monospace; font-size: 0.65rem; color: #7a90b0; }
+
+.page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── status bar ── */
+.sbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 580px) { .sbar { grid-template-columns: 1fr 1fr; } }
+
+.sc {
+  background: #0c1220;
+  border: 1px solid #1a2a40;
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.sc.ok   { border-color: rgba(34,201,122,0.5); background: rgba(34,201,122,0.07); }
+.sc.warn { border-color: rgba(245,200,66,0.5);  background: rgba(245,200,66,0.07); }
+.sc.bad  { border-color: rgba(239,68,68,0.5);   background: rgba(239,68,68,0.07); }
+.sc-lbl  { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4a6080; margin-bottom: 4px; font-family: monospace; }
+.sc-val  { font-size: 1rem; font-weight: 700; color: #7a90b0; transition: color 0.3s; }
+.sc.ok   .sc-val { color: #22c97a; }
+.sc.warn .sc-val { color: #f5c842; }
+.sc.bad  .sc-val { color: #ef4444; }
+.sc-sub  { font-size: 0.68rem; color: #4a6080; margin-top: 2px; }
+
+/* ── two column grid ── */
+.pgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+
+.card {
+  background: #0c1220;
+  border: 1px solid #1a2a40;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cbar { height: 3px; }
+.cbar.or { background: #f0621a; }
+.cbar.tl { background: #1fb8c8; }
+.cbar.ml { background: linear-gradient(90deg, #f0621a, #1fb8c8); }
+
+.cbody { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ctag  { font-family: monospace; font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: #f0621a; }
+.ctag.tl { color: #1fb8c8; }
+.ctitle  { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; }
+.cdesc   { font-size: 0.8rem; line-height: 1.65; color: #7a90b0; }
+.cdesc strong { color: #e2eaf8; }
+
+/* canvases: fixed pixel size, CSS makes them responsive */
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #111827;
+}
+
+/* ── sliders ── */
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.sl {
+  background: #111827;
+  border: 1px solid #223350;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+.slhdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.slname { font-family: monospace; font-size: 0.57rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a90b0; }
+.slval  { font-family: monospace; font-size: 1.1rem; font-weight: 700; color: #f0621a; }
+.slval.tl { color: #1fb8c8; }
+
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%; height: 4px;
+  background: #223350;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: #f0621a;
+  border: 2px solid #07090f;
+  cursor: pointer;
+}
+input[type=range].tl::-webkit-slider-thumb { background: #1fb8c8; }
+
+footer {
+  background: #0c1220;
+  border-top: 1px solid #1a2a40;
+  padding: 8px 20px;
+  font-family: monospace;
+  font-size: 0.6rem;
+  color: #4a6080;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Harrat <em>Lunayyir</em> — Magma Sync Model</div>
+  <div class="hud" id="clk">UTC --:--:--</div>
+</header>
+
+<div class="page">
+
+  <!-- STATUS -->
+  <div class="sbar">
+    <div class="sc" id="sc0"><div class="sc-lbl">K / K_c</div><div class="sc-val" id="sv0">—</div><div class="sc-sub">coupling ratio</div></div>
+    <div class="sc" id="sc1"><div class="sc-lbl">Order Param r</div><div class="sc-val" id="sv1">—</div><div class="sc-sub">0=chaos · 1=lock</div></div>
+    <div class="sc" id="sc2"><div class="sc-lbl">System State</div><div class="sc-val" id="sv2">—</div><div class="sc-sub" id="ss2"></div></div>
+    <div class="sc" id="sc3"><div class="sc-lbl">Crack Snaps</div><div class="sc-val" id="sv3">0</div><div class="sc-sub">cumulative</div></div>
+  </div>
+
+  <!-- PENDULUMS -->
+  <div class="pgrid">
+
+    <!-- MASTER -->
+    <div class="card">
+      <div class="cbar or"></div>
+      <div class="cbody">
+        <div class="ctag">Part 01 · Master Oscillator</div>
+        <div class="ctitle">🔥 The Drummer — Magma Column</div>
+        <canvas id="cM" width="460" height="200"></canvas>
+        <canvas id="cD" width="460" height="150"></canvas>
+        <div class="cdesc">
+          <strong>Bernoulli forcing</strong> (∝ M²) keeps the column wagging against viscous damping η.
+          Below: dike <strong>pushes laterally</strong> (bulldozer arrows) and transmits
+          <strong>pressure pulses</strong> into the surrounding rock (piston waves).
+        </div>
+      </div>
+    </div>
+
+    <!-- SLAVE -->
+    <div class="card">
+      <div class="cbar tl"></div>
+      <div class="cbody">
+        <div class="ctag tl">Part 02 · Slave Oscillator</div>
+        <div class="ctitle" style="color:#4dd8e8">💥 The Drum — Brittle Crust</div>
+        <canvas id="cS" width="460" height="200"></canvas>
+        <canvas id="cB" width="460" height="150"></canvas>
+        <div class="cdesc">
+          Crust phase-locks when <strong>K &gt; K_c</strong>.
+          Below: <strong>bright bars</strong> move with each oscillation.
+          <strong>Dark base</strong> = permanent subsidence — accumulates each snap, never recovers.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="card">
+    <div class="cbar ml"></div>
+    <div class="cbody">
+      <div class="ctag">Model Parameters — drag sliders to change the system</div>
+      <div class="sgrid">
+        <div class="sl">
+          <div class="slhdr"><span class="slname">Wagging Period T (h)</span><span class="slval" id="vT">240</span></div>
+          <input type="range" id="sT" min="120" max="400" step="10" value="240">
+        </div>
+        <div class="sl">
+          <div class="slhdr"><span class="slname">Gas Mach No. M</span><span class="slval" id="vM">0.05</span></div>
+          <input type="range" id="sM" min="0.01" max="0.25" step="0.01" value="0.05">
+        </div>
+        <div class="sl">
+          <div class="slhdr"><span class="slname">Damping η</span><span class="slval" id="vE">0.020</span></div>
+          <input type="range" id="sE" min="0.005" max="0.08" step="0.005" value="0.020">
+        </div>
+        <div class="sl">
+          <div class="slhdr"><span class="slname">Coupling K</span><span class="slval tl" id="vK">0.15</span></div>
+          <input type="range" class="tl" id="sK" min="0.01" max="0.50" step="0.01" value="0.15">
+        </div>
+        <div class="sl">
+          <div class="slhdr"><span class="slname">Detuning δ %</span><span class="slval tl" id="vD">4</span></div>
+          <input type="range" class="tl" id="sD" min="0" max="20" step="1" value="4">
+        </div>
+        <div class="sl">
+          <div class="slhdr"><span class="slname">Noise σ</span><span class="slval tl" id="vN">0.010</span></div>
+          <input type="range" class="tl" id="sN" min="0.002" max="0.04" step="0.002" value="0.010">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Bercovici et al. (2013) · Pallister et al. (2010) · Mukhopadhyay et al. (2013) · Kuramoto (1984)</span>
+  <span>Harrat Lunayyir 2009 · Interactive Model</span>
+</footer>
+
+<script>
+// ============================================================
+// Everything uses fixed canvas pixel dimensions (width/height
+// attributes on the elements). No DPR scaling. No offsetWidth.
+// This is the only reliable approach across all browsers.
+// ============================================================
+
+// Clock
+setInterval(function() {
+  var n = new Date();
+  var el = document.getElementById('clk');
+  if (el) el.textContent =
+    'UTC ' +
+    String(n.getUTCHours()).padStart(2,'0') + ':' +
+    String(n.getUTCMinutes()).padStart(2,'0') + ':' +
+    String(n.getUTCSeconds()).padStart(2,'0');
+}, 1000);
+
+// Get canvas context by id — purely uses attribute dimensions
+function ctx(id) {
+  var el = document.getElementById(id);
+  var c  = el.getContext('2d');
+  var W  = el.width;   // always the attribute value, never 0
+  var H  = el.height;
+  c.clearRect(0, 0, W, H);
+  return { c: c, W: W, H: H };
+}
+
+// ---- COLOURS ----
+var OR  = '#f0621a';
+var OR2 = '#ff8c3a';
+var TL  = '#1fb8c8';
+var TL2 = '#4dd8e8';
+var GD  = '#f5c842';
+var GN  = '#22c97a';
+var MU  = '#4a6080';
+var MU2 = '#7a90b0';
+var S1  = '#0c1220';
+var S2  = '#111827';
+var S3  = '#142035';
+var BD  = '#1a2a40';
+
+// ---- STATIC CRACK POSITIONS (for rock texture) ----
+var CRACKS = (function() {
+  var s = 99, arr = [];
+  function r() { s = (1664525 * s + 1013904223) >>> 0; return s / 0x100000000; }
+  for (var i = 0; i < 14; i++) arr.push({ x: r(), y: r(), l: 0.05 + r()*0.06, a: r()*Math.PI });
+  return arr;
+})();
+
+// ---- SIMULATION STATE ----
+var th_m    = 0;          // master phase (radians, unwrapped)
+var th_c    = Math.PI/4;  // slave phase
+var dth_prv = 0;          // previous master dtheta/dt (for damping)
+var simT    = 0;          // elapsed simulation time (hours)
+var DT      = 0.5;        // timestep (hours)
+var frame   = 0;
+
+var NB      = 14;                          // number of crustal bars
+var subs    = new Float32Array(NB);        // permanent subsidence 0..1
+var fls     = new Float32Array(NB);        // snap flash timer 0..1
+var snaps   = 0;
+
+// Pore-pressure modulator
+function pore(t) {
+  return t <= 0 ? 0 : Math.exp(-t / 1500) * (1 - Math.exp(-t / 80));
+}
+
+// Read current slider values
+function P() {
+  return {
+    Tw: +document.getElementById('sT').value,
+    M:  +document.getElementById('sM').value,
+    et: +document.getElementById('sE').value,
+    K:  +document.getElementById('sK').value,
+    dl: +document.getElementById('sD').value / 100,
+    sg: +document.getElementById('sN').value
+  };
+}
+
+// K/Kc ratio
+function KKc(p) {
+  var om = 2 * Math.PI / p.Tw;
+  var oc = om * (1 + p.dl);
+  var Kc = 2 * Math.abs(oc - om);
+  return Kc > 1e-9 ? p.K / Kc : 999;
+}
+
+// ---- ODE STEP ----
+function step() {
+  var p   = P();
+  var om  = 2 * Math.PI / p.Tw;
+  var oc  = om * (1 + p.dl);
+  var c   = pore(simT);
+
+  // Master: Bernoulli forcing + velocity damping
+  var bern = p.M * p.M * Math.sin(2 * th_m) * 0.5;
+  var dtm  = om + bern - p.et * dth_prv + p.sg * (Math.random() - 0.5);
+
+  // Slave: Adler equation
+  var dtc  = oc + p.K * c * Math.sin(th_m - th_c) + p.sg * 0.7 * (Math.random() - 0.5);
+
+  th_m    += dtm * DT;
+  th_c    += dtc * DT;
+  dth_prv  = dtm;
+  simT    += DT;
+
+  var lock = 0.5 * (1 + Math.cos(th_m - th_c));
+  var r    = 0.5 * Math.hypot(
+    Math.cos(th_m) + Math.cos(th_c),
+    Math.sin(th_m) + Math.sin(th_c)
+  );
+  var ratio = KKc(p);
+
+  // Update bars
+  for (var i = 0; i < NB; i++) {
+    fls[i] = Math.max(0, fls[i] - 0.055);
+    var prob = lock * c * (0.35 + 0.65 * Math.max(0, Math.sin(th_c + i * 0.38)));
+    if (prob > 0.60 && Math.random() < 0.013) {
+      subs[i] = Math.min(1, subs[i] + 0.07 + Math.random() * 0.07);
+      fls[i]  = 1.0;
+      snaps++;
+    }
+  }
+
+  return { p: p, lock: lock, r: r, ratio: ratio, c: c };
+}
+
+// ---- UPDATE STATUS BAR ----
+function updateStatus(r, ratio) {
+  function set(vid, scid, val, cls) {
+    document.getElementById(vid).textContent = val;
+    document.getElementById(scid).className  = 'sc ' + cls;
+  }
+  var rCls = ratio >= 1.5 ? 'ok' : ratio >= 1 ? 'warn' : 'bad';
+  set('sv0', 'sc0', ratio < 99 ? ratio.toFixed(2) : '∞', rCls);
+  set('sv1', 'sc1', r.toFixed(2), r > 0.6 ? 'ok' : r > 0.3 ? 'warn' : 'bad');
+
+  var st = ratio < 1
+    ? ['SUBCRITICAL', 'Random noise', 'bad']
+    : ratio < 1.5
+    ? ['NEAR-CRITICAL', 'Partial sync', 'warn']
+    : ['SYNCHRONISED',  'Phase-locked', 'ok'];
+  document.getElementById('sv2').textContent = st[0];
+  document.getElementById('ss2').textContent = st[1];
+  document.getElementById('sc2').className   = 'sc ' + st[2];
+  document.getElementById('sv3').textContent = snaps;
+}
+
+// ============================================================
+// DRAW FUNCTIONS — all use fixed canvas dimensions
+// ============================================================
+
+// ---- MASTER PENDULUM ----
+function drawMaster(p) {
+  var v = ctx('cM'), c = v.c, W = v.W, H = v.H;
+
+  // background
+  c.fillStyle = S2; c.fillRect(0, 0, W, H);
+
+  var px = W / 2, py = H * 0.10;
+  var L  = H * 0.62;
+  var ang = Math.sin(th_m) * 0.68;   // pendulum angle (rad)
+  var bx  = px + Math.sin(ang) * L;
+  var by  = py + Math.cos(ang) * L;
+  var R   = Math.min(W, H) * 0.095;
+
+  // swing arc guide
+  c.strokeStyle = 'rgba(36,56,88,0.5)';
+  c.lineWidth   = 0.8;
+  c.setLineDash([3, 5]);
+  c.beginPath();
+  c.arc(px, py, L, Math.PI/2 - 0.72, Math.PI/2 + 0.72);
+  c.stroke();
+  c.setLineDash([]);
+
+  // pivot mount
+  c.fillStyle = BD;
+  c.fillRect(px - 14, 0, 28, py + 5);
+  c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2);
+  c.fillStyle = '#2a3f60'; c.fill();
+
+  // rod
+  c.strokeStyle = 'rgba(140,170,210,0.55)';
+  c.lineWidth   = 2;
+  c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+
+  // bob outer glow
+  var gl = c.createRadialGradient(bx, by, 0, bx, by, R * 2.6);
+  gl.addColorStop(0, 'rgba(240,98,26,0.30)');
+  gl.addColorStop(1, 'rgba(240,98,26,0)');
+  c.beginPath(); c.arc(bx, by, R * 2.6, 0, Math.PI * 2);
+  c.fillStyle = gl; c.fill();
+
+  // bob — magma sphere
+  var g = c.createRadialGradient(bx - R*0.32, by - R*0.32, 0, bx, by, R);
+  g.addColorStop(0, '#ffaa3a');
+  g.addColorStop(0.5, '#d03308');
+  g.addColorStop(1, '#6a1000');
+  c.beginPath(); c.arc(bx, by, R, 0, Math.PI * 2);
+  c.fillStyle = g; c.fill();
+  c.strokeStyle = 'rgba(255,100,30,0.45)';
+  c.lineWidth   = 1.2;
+  c.stroke();
+
+  // gas bubble ring around bob
+  for (var i = 0; i < 6; i++) {
+    var ba = (i / 6) * Math.PI * 2 + frame * 0.05;
+    c.beginPath();
+    c.arc(bx + R * 0.72 * Math.cos(ba), by + R * 0.72 * Math.sin(ba), 2.5, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(31,184,200,' + (0.30 + 0.22 * Math.sin(ba + frame * 0.08)) + ')';
+    c.fill();
+  }
+
+  // labels
+  c.font      = '11px monospace';
+  c.fillStyle = 'rgba(240,98,26,0.75)';
+  c.textAlign = 'center';
+  c.fillText('Magma Column  (Master)', W/2, H - 16);
+  c.fillStyle = MU2;
+  c.fillText('T=' + p.Tw + 'h   M=' + p.M.toFixed(2) + '   η=' + p.et.toFixed(3), W/2, H - 3);
+}
+
+// ---- DIKE CROSS-SECTION ----
+function drawDike() {
+  var v = ctx('cD'), c = v.c, W = v.W, H = v.H;
+
+  c.fillStyle = '#0a1422'; c.fillRect(0, 0, W, H);
+
+  var cx  = W / 2;
+  var dw  = W * 0.09;
+  var dsp = Math.sin(th_m) * dw * 0.55;
+
+  // rock cracks
+  c.strokeStyle = 'rgba(36,56,88,0.42)';
+  c.lineWidth   = 0.7;
+  CRACKS.forEach(function(cr) {
+    var x = cr.x * W, y = cr.y * H, l = cr.l * W;
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x + Math.cos(cr.a) * l, y + Math.sin(cr.a) * l);
+    c.stroke();
+  });
+
+  // dike aura
+  var au = c.createLinearGradient(cx - dw*3, 0, cx + dw*3, 0);
+  au.addColorStop(0,   'rgba(240,98,26,0)');
+  au.addColorStop(0.42,'rgba(240,98,26,0.08)');
+  au.addColorStop(0.58,'rgba(240,98,26,0.08)');
+  au.addColorStop(1,   'rgba(240,98,26,0)');
+  c.fillStyle = au;
+  c.fillRect(cx - dw*3 + dsp, 0, dw*6, H);
+
+  // dike body
+  var dg = c.createLinearGradient(cx - dw, 0, cx + dw, 0);
+  dg.addColorStop(0,   'rgba(85,16,0,0.82)');
+  dg.addColorStop(0.5, 'rgba(232,90,14,0.96)');
+  dg.addColorStop(1,   'rgba(85,16,0,0.82)');
+  c.fillStyle = dg;
+  c.fillRect(cx - dw + dsp, 0, dw * 2, H);
+
+  // upward flow arrows
+  for (var i = 0; i < 5; i++) {
+    var ph = ((frame * 0.010 + i * 0.20) % 1);
+    var fy = H * (1 - ph);
+    var al = Math.sin(ph * Math.PI) * 0.82;
+    c.strokeStyle = 'rgba(255,155,45,' + al + ')';
+    c.fillStyle   = 'rgba(255,155,45,' + al + ')';
+    c.lineWidth   = 1.5;
+    c.beginPath(); c.moveTo(cx + dsp, fy + 9); c.lineTo(cx + dsp, fy - 9); c.stroke();
+    c.beginPath();
+    c.moveTo(cx + dsp, fy - 11);
+    c.lineTo(cx + dsp - 4, fy - 5);
+    c.lineTo(cx + dsp + 4, fy - 5);
+    c.closePath(); c.fill();
+  }
+
+  // lateral push arrows (bulldozer)
+  for (var i = 0; i < 4; i++) {
+    var y    = H * (0.12 + i * 0.22);
+    var puls = Math.max(0, Math.sin(th_m + i * 0.6));
+    var len  = W * 0.15 * puls;
+    var al2  = 0.42 + 0.52 * puls;
+
+    c.strokeStyle = 'rgba(240,98,26,' + al2 + ')';
+    c.fillStyle   = 'rgba(240,98,26,' + al2 + ')';
+    c.lineWidth   = 2;
+
+    // left
+    c.beginPath(); c.moveTo(cx - dw + dsp, y); c.lineTo(cx - dw + dsp - len, y); c.stroke();
+    if (len > 5) {
+      c.beginPath();
+      c.moveTo(cx - dw + dsp - len - 5, y);
+      c.lineTo(cx - dw + dsp - len + 4, y - 4);
+      c.lineTo(cx - dw + dsp - len + 4, y + 4);
+      c.closePath(); c.fill();
+    }
+    // right
+    c.beginPath(); c.moveTo(cx + dw + dsp, y); c.lineTo(cx + dw + dsp + len, y); c.stroke();
+    if (len > 5) {
+      c.beginPath();
+      c.moveTo(cx + dw + dsp + len + 5, y);
+      c.lineTo(cx + dw + dsp + len - 4, y - 4);
+      c.lineTo(cx + dw + dsp + len - 4, y + 4);
+      c.closePath(); c.fill();
+    }
+  }
+
+  // pressure waves (piston)
+  c.strokeStyle = 'rgba(31,184,200,0.42)';
+  c.lineWidth   = 1.3;
+  [-1, 1].forEach(function(s) {
+    c.beginPath();
+    var started = false;
+    for (var x = cx + s * (dw + 2) + dsp; s === 1 ? x < W - 3 : x > 3; x += s * 2) {
+      var d   = Math.abs(x - cx) - dw;
+      var amp = 13 * Math.exp(-d * 0.016);
+      var y   = H * 0.5 + amp * Math.sin(th_m * 3 - d * 0.07);
+      if (!started) { c.moveTo(x, y); started = true; }
+      else c.lineTo(x, y);
+    }
+    c.stroke();
+  });
+
+  // label
+  c.font      = '10px monospace';
+  c.fillStyle = 'rgba(240,98,26,0.60)';
+  c.textAlign = 'center';
+  c.fillText(
+    'Dike cross-section  ·  u = ' + (Math.abs(dsp) / dw * 100).toFixed(0) + '%',
+    W / 2, H - 4
+  );
+}
+
+// ---- SLAVE PENDULUM ----
+function drawSlave(r, ratio) {
+  var v = ctx('cS'), c = v.c, W = v.W, H = v.H;
+
+  c.fillStyle = S2; c.fillRect(0, 0, W, H);
+
+  var px  = W / 2, py = H * 0.10;
+  var L   = H * 0.62;
+  var ang = Math.sin(th_c) * 0.68;
+  var bx  = px + Math.sin(ang) * L;
+  var by  = py + Math.cos(ang) * L;
+  var R   = Math.min(W, H) * 0.095;
+  var syn = ratio >= 1;
+  var lck = 0.5 * (1 + Math.cos(th_m - th_c));
+
+  // arc guide
+  c.strokeStyle = 'rgba(36,56,88,0.5)';
+  c.lineWidth   = 0.8;
+  c.setLineDash([3, 5]);
+  c.beginPath(); c.arc(px, py, L, Math.PI/2 - 0.72, Math.PI/2 + 0.72);
+  c.stroke(); c.setLineDash([]);
+
+  // coupling hint line
+  if (syn) {
+    c.strokeStyle = 'rgba(34,201,122,' + (0.12 + 0.20 * lck) + ')';
+    c.lineWidth   = 1;
+    c.setLineDash([4, 4]);
+    c.beginPath(); c.moveTo(0, py); c.lineTo(W, py); c.stroke();
+    c.setLineDash([]);
+  }
+
+  // pivot
+  c.fillStyle = BD; c.fillRect(px - 14, 0, 28, py + 5);
+  c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2);
+  c.fillStyle = '#1a3550'; c.fill();
+
+  // rod
+  c.strokeStyle = syn ? 'rgba(31,184,200,0.50)' : 'rgba(74,96,128,0.45)';
+  c.lineWidth   = 2;
+  c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+
+  // bob glow
+  var gc2 = c.createRadialGradient(bx, by, 0, bx, by, R * 2.5);
+  gc2.addColorStop(0, syn ? 'rgba(31,184,200,0.28)' : 'rgba(74,96,128,0.16)');
+  gc2.addColorStop(1, 'rgba(0,0,0,0)');
+  c.beginPath(); c.arc(bx, by, R * 2.5, 0, Math.PI * 2);
+  c.fillStyle = gc2; c.fill();
+
+  // bob
+  var g = c.createRadialGradient(bx - R*0.30, by - R*0.30, 0, bx, by, R);
+  g.addColorStop(0, syn ? 'rgba(77,216,232,0.95)' : 'rgba(100,130,170,0.85)');
+  g.addColorStop(1, syn ? 'rgba(14,120,145,0.90)' : 'rgba(42,60,98,0.80)');
+  c.beginPath(); c.arc(bx, by, R, 0, Math.PI * 2);
+  c.fillStyle = g; c.fill();
+  c.strokeStyle = syn ? 'rgba(31,184,200,0.50)' : 'rgba(100,130,170,0.32)';
+  c.lineWidth   = 1.5; c.stroke();
+
+  // crack lines when near snap
+  if (syn && lck > 0.72) {
+    c.strokeStyle = 'rgba(245,200,66,' + ((lck - 0.72) * 3.5) + ')';
+    c.lineWidth   = 1.2;
+    for (var i = 0; i < 4; i++) {
+      var a = i * 1.1 + frame * 0.04;
+      c.beginPath();
+      c.moveTo(bx + Math.cos(a) * R * 0.28, by + Math.sin(a) * R * 0.28);
+      c.lineTo(bx + Math.cos(a) * R * 0.90, by + Math.sin(a) * R * 0.90);
+      c.stroke();
+    }
+  }
+
+  // labels
+  c.font      = '11px monospace';
+  c.fillStyle = syn ? 'rgba(31,184,200,0.78)' : 'rgba(74,96,128,0.65)';
+  c.textAlign = 'center';
+  c.fillText('Brittle Crust  (Slave)', W/2, H - 16);
+  c.fillStyle = MU2;
+  c.fillText(
+    'K/Kc=' + ratio.toFixed(2) + '   r=' + r.toFixed(2) +
+    '   ' + (syn ? 'PHASE-LOCKED' : 'drifting'),
+    W/2, H - 3
+  );
+}
+
+// ---- CRUSTAL BARS ----
+function drawBars(ratio) {
+  var v = ctx('cB'), c = v.c, W = v.W, H = v.H;
+
+  c.fillStyle = '#0a1422'; c.fillRect(0, 0, W, H);
+
+  var pL = 6, pR = 6, pT = 16, pB = 24;
+  var pw = W - pL - pR;
+  var ph = H - pT - pB;
+  var bw = pw / NB;
+  var syn = ratio >= 1;
+
+  // surface line
+  c.strokeStyle = 'rgba(50,75,110,0.55)';
+  c.lineWidth   = 1;
+  c.beginPath(); c.moveTo(pL, pT); c.lineTo(pL + pw, pT); c.stroke();
+  c.font      = '9px monospace';
+  c.fillStyle = 'rgba(50,75,110,0.55)';
+  c.textAlign = 'left';
+  c.fillText('Surface', pL + 2, pT - 4);
+
+  for (var i = 0; i < NB; i++) {
+    var x   = pL + i * bw + 1;
+    var bwi = bw - 3;
+
+    // dynamic component driven by slave phase
+    var phi = th_c + i * 0.40 * (syn ? 0.22 : 0.90);
+    var dyn = 0.28 + 0.28 * Math.max(0, Math.sin(phi));  // 0.28 .. 0.56
+
+    // height fractions
+    var perm  = subs[i] * 0.50;
+    var total = Math.min(0.94, perm + dyn * 0.48);
+    var barH  = total * ph;
+    var permH = perm  * ph;
+    var dynH  = barH  - permH;
+    var yTop  = pT + ph - barH;
+
+    // permanent subsidence (dark, static)
+    if (permH > 1) {
+      var pg = c.createLinearGradient(0, pT + ph - permH, 0, pT + ph);
+      pg.addColorStop(0, syn ? 'rgba(8,72,92,0.88)'   : 'rgba(36,56,90,0.72)');
+      pg.addColorStop(1, syn ? 'rgba(4,36,55,0.96)'   : 'rgba(18,32,62,0.90)');
+      c.fillStyle = pg;
+      c.fillRect(x, pT + ph - permH, bwi, permH);
+    }
+
+    // dynamic portion (bright, oscillating)
+    if (dynH > 1) {
+      var fl  = fls[i];
+      var dc  = fl > 0.3
+        ? 'rgba(245,200,66,' + (fl * 0.85) + ')'
+        : syn
+        ? 'rgba(31,184,200,' + (0.32 + dyn * 0.45) + ')'
+        : 'rgba(74,96,128,' + (0.25 + dyn * 0.32) + ')';
+      c.fillStyle = dc;
+      c.fillRect(x, pT + ph - barH, bwi, dynH);
+    }
+
+    // top cap
+    if (barH > 2) {
+      c.fillStyle = fls[i] > 0.3
+        ? 'rgba(245,200,66,' + fls[i] + ')'
+        : syn ? 'rgba(77,216,232,0.88)' : 'rgba(100,130,170,0.50)';
+      c.fillRect(x, yTop, bwi, 2);
+    }
+
+    // snap flash halo
+    if (fls[i] > 0.4) {
+      var fg = c.createRadialGradient(x + bwi/2, yTop, 0, x + bwi/2, yTop, bwi * 1.9);
+      fg.addColorStop(0, 'rgba(245,200,66,' + (fls[i] * 0.60) + ')');
+      fg.addColorStop(1, 'rgba(245,200,66,0)');
+      c.beginPath(); c.arc(x + bwi/2, yTop, bwi * 1.9, 0, Math.PI * 2);
+      c.fillStyle = fg; c.fill();
+    }
+  }
+
+  // footer labels
+  c.font      = '9px monospace';
+  c.fillStyle = 'rgba(31,184,200,0.55)';
+  c.textAlign = 'center';
+  c.fillText('bright = live oscillation   ·   dark base = permanent subsidence', W/2, H - 6);
+  c.fillStyle = 'rgba(245,200,66,0.65)';
+  c.textAlign = 'right';
+  c.fillText(snaps + ' snaps', W - pR, H - 6);
+}
+
+// ============================================================
+// MAIN ANIMATION LOOP
+// ============================================================
+function loop() {
+  var s = step();
+  drawMaster(s.p);
+  drawDike();
+  drawSlave(s.r, s.ratio);
+  drawBars(s.ratio);
+  updateStatus(s.r, s.ratio);
+  frame++;
+  requestAnimationFrame(loop);
+}
+
+// ---- SLIDER LABELS ----
+var sliders = [
+  ['sT','vT', function(v){ return Math.round(v); }],
+  ['sM','vM', function(v){ return (+v).toFixed(2); }],
+  ['sE','vE', function(v){ return (+v).toFixed(3); }],
+  ['sK','vK', function(v){ return (+v).toFixed(2); }],
+  ['sD','vD', function(v){ return Math.round(v); }],
+  ['sN','vN', function(v){ return (+v).toFixed(3); }]
+];
+sliders.forEach(function(sl) {
+  var el = document.getElementById(sl[0]);
+  var dv = document.getElementById(sl[1]);
+  var fn = sl[2];
+  if (el && dv) {
+    el.addEventListener('input', function() { dv.textContent = fn(el.value); });
+  }
+});
+
+// START — no waiting, canvas attrs are fixed so always valid
+loop();
+</script>
+</body>
+</html>
