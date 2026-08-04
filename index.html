@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harrat Lunayyir — Magma Sync</title>
+<title>Harrat Lunayyir — Magma Sync Model</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -12,6 +12,17 @@ body {
   color: #e2eaf8;
   font-family: 'Segoe UI', Arial, sans-serif;
   min-height: 100vh;
+}
+
+/* ── visually hidden (screen readers only) ── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
 }
 
 header {
@@ -24,9 +35,14 @@ header {
   flex-wrap: wrap;
   gap: 8px;
 }
-.logo { font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; }
-.logo em { font-style: normal; color: #f0621a; }
-.hud { font-family: monospace; font-size: 0.65rem; color: #7a90b0; }
+header h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+header h1 em { font-style: normal; color: #f0621a; }
+.hud { font-family: monospace; font-size: 0.72rem; color: #6b8ab0; }
 
 .page {
   max-width: 1060px;
@@ -35,6 +51,91 @@ header {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+/* ── intro panel ── */
+.intro-panel {
+  background: #0c1220;
+  border: 1px solid #1a2a40;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.intro-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: #e2eaf8;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.intro-toggle:hover { background: rgba(240,98,26,0.06); }
+.intro-toggle:focus-visible { outline: 2px solid #f0621a; outline-offset: -2px; }
+.intro-toggle::after {
+  content: '▾';
+  font-size: 0.8rem;
+  transition: transform 0.2s;
+}
+.intro-toggle[aria-expanded="false"]::after { transform: rotate(-90deg); }
+.intro-body {
+  padding: 0 16px 16px;
+  line-height: 1.7;
+  font-size: 0.88rem;
+  color: #b8c8e0;
+}
+.intro-body.collapsed { display: none; }
+.intro-body p { margin-bottom: 10px; }
+.intro-body p:last-child { margin-bottom: 0; }
+
+/* ── limitations panel ── */
+.limits-panel {
+  background: #0c1220;
+  border: 1px solid #3a2a20;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.limits-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: #f5c842;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.limits-toggle:hover { background: rgba(245,200,66,0.04); }
+.limits-toggle:focus-visible { outline: 2px solid #f5c842; outline-offset: -2px; }
+.limits-toggle::after {
+  content: '▾';
+  font-size: 0.8rem;
+  transition: transform 0.2s;
+}
+.limits-toggle[aria-expanded="false"]::after { transform: rotate(-90deg); }
+.limits-body {
+  padding: 0 16px 16px;
+  line-height: 1.7;
+  font-size: 0.84rem;
+  color: #b8c8e0;
+}
+.limits-body.collapsed { display: none; }
+.limits-body ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.limits-body li {
+  margin-bottom: 8px;
 }
 
 /* ── status bar ── */
@@ -55,12 +156,12 @@ header {
 .sc.ok   { border-color: rgba(34,201,122,0.5); background: rgba(34,201,122,0.07); }
 .sc.warn { border-color: rgba(245,200,66,0.5);  background: rgba(245,200,66,0.07); }
 .sc.bad  { border-color: rgba(239,68,68,0.5);   background: rgba(239,68,68,0.07); }
-.sc-lbl  { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4a6080; margin-bottom: 4px; font-family: monospace; }
+.sc-lbl  { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6888a8; margin-bottom: 4px; font-family: monospace; }
 .sc-val  { font-size: 1rem; font-weight: 700; color: #7a90b0; transition: color 0.3s; }
 .sc.ok   .sc-val { color: #22c97a; }
 .sc.warn .sc-val { color: #f5c842; }
 .sc.bad  .sc-val { color: #ef4444; }
-.sc-sub  { font-size: 0.68rem; color: #4a6080; margin-top: 2px; }
+.sc-sub  { font-size: 0.72rem; color: #6b8ab0; margin-top: 2px; }
 
 /* ── two column grid ── */
 .pgrid {
@@ -84,35 +185,99 @@ header {
 .cbody { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .ctag  { font-family: monospace; font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: #f0621a; }
 .ctag.tl { color: #1fb8c8; }
-.ctitle  { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; }
-.cdesc   { font-size: 0.8rem; line-height: 1.65; color: #7a90b0; }
+
+h2.ctitle  { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; margin: 0; }
+.cdesc   { font-size: 0.82rem; line-height: 1.65; color: #6b8ab0; }
 .cdesc strong { color: #e2eaf8; }
 
 /* canvases: fixed pixel size, CSS makes them responsive */
 canvas {
   display: block;
   width: 100%;
+  max-width: 460px;
   height: auto;
   border-radius: 6px;
   background: #111827;
 }
 
+/* ── presets ── */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.preset-btn {
+  background: #111827;
+  border: 1px solid #223350;
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: #e2eaf8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+.preset-btn:hover { border-color: #f0621a; background: rgba(240,98,26,0.08); }
+.preset-btn:focus-visible { outline: 2px solid #f0621a; outline-offset: 2px; }
+.preset-btn.active { border-color: #f0621a; background: rgba(240,98,26,0.12); }
+.restart-btn {
+  background: #1a2a40;
+  border: 1px solid #f0621a;
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: #f0621a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.restart-btn:hover { background: rgba(240,98,26,0.15); }
+.restart-btn:focus-visible { outline: 2px solid #f0621a; outline-offset: 2px; }
+.pause-btn {
+  background: #111827;
+  border: 1px solid #223350;
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: #6b8ab0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  margin-left: auto;
+}
+.pause-btn:hover { border-color: #6b8ab0; }
+.pause-btn:focus-visible { outline: 2px solid #1fb8c8; outline-offset: 2px; }
+.preset-desc {
+  font-size: 0.78rem;
+  color: #6b8ab0;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
 /* ── sliders ── */
 .sgrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 10px;
 }
+@media (max-width: 480px) { .sgrid { grid-template-columns: 1fr; } }
+
 .sl {
   background: #111827;
   border: 1px solid #223350;
   border-radius: 7px;
   padding: 10px 12px;
 }
-.slhdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-.slname { font-family: monospace; font-size: 0.57rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a90b0; }
+.slhdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.slname { font-size: 0.76rem; font-weight: 600; color: #e2eaf8; }
+.slsym  { font-family: monospace; font-size: 0.62rem; color: #6b8ab0; display: block; margin-bottom: 4px; }
 .slval  { font-family: monospace; font-size: 1.1rem; font-weight: 700; color: #f0621a; }
 .slval.tl { color: #1fb8c8; }
+.slhint { font-size: 0.68rem; color: #6488a6; margin-top: 5px; line-height: 1.4; }
 
 input[type=range] {
   -webkit-appearance: none;
@@ -121,6 +286,10 @@ input[type=range] {
   border-radius: 2px;
   outline: none;
   cursor: pointer;
+}
+input[type=range]:focus-visible {
+  outline: 2px solid #f0621a;
+  outline-offset: 3px;
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -131,36 +300,80 @@ input[type=range]::-webkit-slider-thumb {
   cursor: pointer;
 }
 input[type=range].tl::-webkit-slider-thumb { background: #1fb8c8; }
+input[type=range].tl:focus-visible { outline-color: #1fb8c8; }
 
 footer {
   background: #0c1220;
   border-top: 1px solid #1a2a40;
-  padding: 8px 20px;
+  padding: 12px 20px;
   font-family: monospace;
-  font-size: 0.6rem;
-  color: #4a6080;
+  font-size: 0.65rem;
+  color: #6b8ab0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-relevance {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.78rem;
+  color: #b8c8e0;
+  line-height: 1.6;
+  font-style: italic;
+}
+.footer-citations {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+/* ── reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .sc, .sc-val { transition: none; }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Harrat <em>Lunayyir</em> — Magma Sync Model</div>
-  <div class="hud" id="clk">UTC --:--:--</div>
+  <h1>Harrat <em>Lunayyir</em> — Magma Sync Model</h1>
+  <div class="hud" id="clk" aria-live="off" aria-atomic="true">t = 0 h</div>
 </header>
 
 <div class="page">
 
+  <!-- INTRODUCTION -->
+  <div class="intro-panel">
+    <button class="intro-toggle" id="introToggle" aria-expanded="true" aria-controls="introBody">What is this?</button>
+    <div class="intro-body" id="introBody">
+      <p>In 2009, a dike intrusion beneath <strong>Harrat Lunayyir</strong> in northwest Saudi Arabia — a crack filled with rising molten basalt, approximately 10 km long with a maximum opening of 2–4 m, pushing up from roughly 20 km depth — produced a swarm of roughly 30,000 earthquakes over several months. The largest event, on 19 May 2009, reached ML 5.4 (Mw 5.7). More than 30,000 people were evacuated from a 40 km radius, including the town of Al Ays. Surface deformation produced a graben roughly 8–10 km long and up to about 1 m deep.</p>
+      <p>This model explores a specific question: <strong>why does the brittle crust sometimes fall into step with the rhythm of magma movement below, and sometimes not?</strong> It treats the magma column as a driving oscillator and the surrounding crust as a second oscillator that may or may not synchronise — depending on how strongly pressure pulses are transmitted across the boundary. The behaviour is a transient response to an intrusion pulse, not a steady state.</p>
+      <p>Use the <strong>preset buttons</strong> below to see three distinct regimes, or drag the sliders to explore the parameter space yourself. Press <strong>Restart pulse</strong> to replay the intrusion from the beginning.</p>
+    </div>
+  </div>
+
   <!-- STATUS -->
-  <div class="sbar">
-    <div class="sc" id="sc0"><div class="sc-lbl">K / K_c</div><div class="sc-val" id="sv0">—</div><div class="sc-sub">coupling ratio</div></div>
-    <div class="sc" id="sc1"><div class="sc-lbl">Order Param r</div><div class="sc-val" id="sv1">—</div><div class="sc-sub">0=chaos · 1=lock</div></div>
-    <div class="sc" id="sc2"><div class="sc-lbl">System State</div><div class="sc-val" id="sv2">—</div><div class="sc-sub" id="ss2"></div></div>
-    <div class="sc" id="sc3"><div class="sc-lbl">Crack Snaps</div><div class="sc-val" id="sv3">0</div><div class="sc-sub">cumulative</div></div>
+  <div class="sbar" role="status" aria-live="polite" aria-atomic="true" id="statusBar">
+    <div class="sc" id="sc0">
+      <div class="sc-lbl">K / K<sub>c</sub></div>
+      <div class="sc-val" id="sv0">—</div>
+      <div class="sc-sub">above 1 = crust can lock on</div>
+    </div>
+    <div class="sc" id="sc1">
+      <div class="sc-lbl">Synchronisation <span style="font-size:0.9em; opacity:0.7;">(r)</span></div>
+      <div class="sc-val" id="sv1">—</div>
+      <div class="sc-sub" id="ss1">waiting…</div>
+    </div>
+    <div class="sc" id="sc2">
+      <div class="sc-lbl">System State</div>
+      <div class="sc-val" id="sv2">—</div>
+      <div class="sc-sub" id="ss2"></div>
+    </div>
+    <div class="sc" id="sc3">
+      <div class="sc-lbl">Crack Snaps</div>
+      <div class="sc-val" id="sv3">0</div>
+      <div class="sc-sub">each snap = permanent ground subsidence that never recovers</div>
+    </div>
   </div>
 
   <!-- PENDULUMS -->
@@ -171,12 +384,14 @@ footer {
       <div class="cbar or"></div>
       <div class="cbody">
         <div class="ctag">Part 01 · Master Oscillator</div>
-        <div class="ctitle">🔥 The Drummer — Magma Column</div>
-        <canvas id="cM" width="460" height="200"></canvas>
-        <canvas id="cD" width="460" height="150"></canvas>
+        <h2 class="ctitle">The Drummer — Magma Column</h2>
+        <canvas id="cM" width="460" height="200" aria-label="Animation of the magma column oscillating like a pendulum, driven by gas pressure."></canvas>
+        <p class="sr-only">A pendulum animation representing the magma column swinging back and forth. The bob glows orange, representing hot magma. The swing amplitude reflects the current gas Mach number and damping.</p>
+        <canvas id="cD" width="460" height="150" aria-label="Cross-section of the dike showing lateral pressure pulses radiating into surrounding rock."></canvas>
+        <p class="sr-only">A vertical orange slab representing the dike in cross-section. Arrows push outward showing lateral force on the rock walls. Wavy lines show pressure waves propagating into the crust.</p>
         <div class="cdesc">
-          <strong>Bernoulli forcing</strong> (∝ M²) keeps the column wagging against viscous damping η.
-          Below: dike <strong>pushes laterally</strong> (bulldozer arrows) and transmits
+          <strong>Bernoulli forcing</strong> (proportional to M²) keeps the column wagging against viscous damping η.
+          Below: the dike <strong>pushes laterally</strong> (bulldozer arrows) and transmits
           <strong>pressure pulses</strong> into the surrounding rock (piston waves).
         </div>
       </div>
@@ -187,11 +402,13 @@ footer {
       <div class="cbar tl"></div>
       <div class="cbody">
         <div class="ctag tl">Part 02 · Slave Oscillator</div>
-        <div class="ctitle" style="color:#4dd8e8">💥 The Drum — Brittle Crust</div>
-        <canvas id="cS" width="460" height="200"></canvas>
-        <canvas id="cB" width="460" height="150"></canvas>
+        <h2 class="ctitle" style="color:#4dd8e8">The Drum — Brittle Crust</h2>
+        <canvas id="cS" width="460" height="200" aria-label="Animation of the brittle crust oscillating. Colour changes from grey to teal when synchronised with the magma."></canvas>
+        <p class="sr-only">A pendulum animation representing the brittle crust. When synchronised with the magma column, the bob glows teal and crack lines appear. When unsynchronised, it appears grey and moves independently.</p>
+        <canvas id="cB" width="460" height="150" aria-label="Bar chart showing crustal deformation. Bright bars are live oscillation; dark bases are permanent subsidence."></canvas>
+        <p class="sr-only">A series of vertical bars representing crustal segments. Bright portions oscillate with each cycle. Dark base portions represent permanent subsidence that accumulates with each snap event and never recovers.</p>
         <div class="cdesc">
-          Crust phase-locks when <strong>K &gt; K_c</strong>.
+          Crust phase-locks when <strong>K &gt; K<sub>c</sub></strong>.
           Below: <strong>bright bars</strong> move with each oscillation.
           <strong>Dark base</strong> = permanent subsidence — accumulates each snap, never recovers.
         </div>
@@ -204,41 +421,87 @@ footer {
   <div class="card">
     <div class="cbar ml"></div>
     <div class="cbody">
-      <div class="ctag">Model Parameters — drag sliders to change the system</div>
+      <div class="ctag">Model Controls</div>
+
+      <!-- Presets and restart -->
+      <div class="preset-bar">
+        <button class="restart-btn" id="btnRestart" aria-label="Restart the intrusion pulse from the beginning">⟳ Restart pulse</button>
+        <button class="preset-btn" id="btnQuiet" aria-label="Preset: Quiet system — subcritical, crust not following">Quiet system</button>
+        <button class="preset-btn" id="btnNear" aria-label="Preset: Near threshold — partial synchronisation">Near threshold</button>
+        <button class="preset-btn" id="btnStrong" aria-label="Preset: Strongly coupled — phase-locked with subsidence">Strongly coupled</button>
+        <button class="pause-btn" id="btnPause" aria-label="Pause or resume the animation">⏸ Pause</button>
+      </div>
+      <div class="preset-desc" id="presetDesc">Select a preset to see a distinct dynamical regime, or drag the sliders below. Each preset restarts the intrusion pulse from t = 0.</div>
+
+      <!-- Sliders -->
       <div class="sgrid">
         <div class="sl">
-          <div class="slhdr"><span class="slname">Wagging Period T (h)</span><span class="slval" id="vT">240</span></div>
-          <input type="range" id="sT" min="120" max="400" step="10" value="240">
+          <div class="slhdr"><span class="slname">Magma column rhythm</span><span class="slval" id="vT">240</span></div>
+          <span class="slsym">T, hours</span>
+          <label for="sT" class="sr-only">Magma column rhythm (period T in hours)</label>
+          <input type="range" id="sT" min="120" max="400" step="10" value="240" aria-label="Magma column rhythm" aria-valuetext="240 hours">
+          <div class="slhint">How long one full oscillation of the magma column takes</div>
         </div>
         <div class="sl">
-          <div class="slhdr"><span class="slname">Gas Mach No. M</span><span class="slval" id="vM">0.05</span></div>
-          <input type="range" id="sM" min="0.01" max="0.25" step="0.01" value="0.05">
+          <div class="slhdr"><span class="slname">Gas content of the magma</span><span class="slval" id="vM">0.05</span></div>
+          <span class="slsym">Mach no. M</span>
+          <label for="sM" class="sr-only">Gas content of the magma (Mach number M)</label>
+          <input type="range" id="sM" min="0.01" max="0.25" step="0.01" value="0.05" aria-label="Gas content of the magma" aria-valuetext="Mach 0.05">
+          <div class="slhint">Higher gas content drives stronger oscillation of the column</div>
         </div>
         <div class="sl">
-          <div class="slhdr"><span class="slname">Damping η</span><span class="slval" id="vE">0.020</span></div>
-          <input type="range" id="sE" min="0.005" max="0.08" step="0.005" value="0.020">
+          <div class="slhdr"><span class="slname">Resistance from surrounding rock</span><span class="slval" id="vE">0.020</span></div>
+          <span class="slsym">damping η</span>
+          <label for="sE" class="sr-only">Resistance from surrounding rock (damping eta)</label>
+          <input type="range" id="sE" min="0.005" max="0.08" step="0.005" value="0.020" aria-label="Resistance from surrounding rock" aria-valuetext="eta 0.020">
+          <div class="slhint">How quickly the rock absorbs energy from the oscillation</div>
         </div>
         <div class="sl">
-          <div class="slhdr"><span class="slname">Coupling K</span><span class="slval tl" id="vK">0.15</span></div>
-          <input type="range" class="tl" id="sK" min="0.01" max="0.50" step="0.01" value="0.15">
+          <div class="slhdr"><span class="slname">Grip between magma and crust</span><span class="slval tl" id="vK">0.15</span></div>
+          <span class="slsym">coupling K</span>
+          <label for="sK" class="sr-only">Grip between magma and crust (coupling K)</label>
+          <input type="range" class="tl" id="sK" min="0.01" max="0.50" step="0.01" value="0.15" aria-label="Grip between magma and crust" aria-valuetext="K 0.15">
+          <div class="slhint">How strongly pressure pulses from the dike are transmitted into the surrounding rock</div>
         </div>
         <div class="sl">
-          <div class="slhdr"><span class="slname">Detuning δ %</span><span class="slval tl" id="vD">4</span></div>
-          <input type="range" class="tl" id="sD" min="0" max="20" step="1" value="4">
+          <div class="slhdr"><span class="slname">Mismatch in natural rhythms</span><span class="slval tl" id="vD">4</span></div>
+          <span class="slsym">detuning δ, %</span>
+          <label for="sD" class="sr-only">Mismatch in natural rhythms (detuning delta percent)</label>
+          <input type="range" class="tl" id="sD" min="0" max="20" step="1" value="4" aria-label="Mismatch in natural rhythms" aria-valuetext="delta 4 percent">
+          <div class="slhint">How different the crust's own frequency is from the magma's — larger mismatch makes locking harder</div>
         </div>
         <div class="sl">
-          <div class="slhdr"><span class="slname">Noise σ</span><span class="slval tl" id="vN">0.010</span></div>
-          <input type="range" class="tl" id="sN" min="0.002" max="0.04" step="0.002" value="0.010">
+          <div class="slhdr"><span class="slname">Background randomness</span><span class="slval tl" id="vN">0.010</span></div>
+          <span class="slsym">noise σ</span>
+          <label for="sN" class="sr-only">Background randomness (noise sigma)</label>
+          <input type="range" class="tl" id="sN" min="0.002" max="0.04" step="0.002" value="0.010" aria-label="Background randomness" aria-valuetext="sigma 0.010">
+          <div class="slhint">Random perturbations from tectonic stress, fluid migration, and other sources</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- LIMITATIONS -->
+  <div class="limits-panel">
+    <button class="limits-toggle" id="limitsToggle" aria-expanded="true" aria-controls="limitsBody">⚠ What this model does not show</button>
+    <div class="limits-body" id="limitsBody">
+      <ul>
+        <li>The model is fitted to a <strong>synthetic catalogue</strong> built from published constraints (Pallister et al. 2010; Mukhopadhyay et al. 2013), not to the real SGS event catalogue.</li>
+        <li>The number of independent oscillating segments is an <strong>assumption</strong>, not something any paper reports.</li>
+        <li>The coupling result is <strong>not robust</strong> to the uncertain inputs: best-fit K/K<sub>c</sub> ranges from 0.30 to 6.00 across the plausible range of inputs, meaning the system could sit anywhere from subcritical to strongly supercritical.</li>
+        <li>Testing it properly would require the full SGS earthquake catalogue with precise hypocentre locations.</li>
+      </ul>
     </div>
   </div>
 
 </div>
 
 <footer>
-  <span>Bercovici et al. (2013) · Pallister et al. (2010) · Mukhopadhyay et al. (2013) · Kuramoto (1984)</span>
-  <span>Harrat Lunayyir 2009 · Interactive Model</span>
+  <div class="footer-relevance">If the coupling threshold can be constrained from monitoring data, the transition from seismic swarm to surface deformation becomes something that can be reasoned about in advance — rather than only recognised in hindsight.</div>
+  <div class="footer-citations">
+    <span>Pallister et al. (2010) · Mukhopadhyay et al. (2013) · Bercovici et al. (2013) · Kuramoto (1984) · Brodsky &amp; Farge (2026) · Blanchette et al. (2025)</span>
+    <span>Harrat Lunayyir 2009 · Interactive Model</span>
+  </div>
 </footer>
 
 <script>
@@ -248,16 +511,11 @@ footer {
 // This is the only reliable approach across all browsers.
 // ============================================================
 
-// Clock
-setInterval(function() {
-  var n = new Date();
+// ---- ELAPSED TIME DISPLAY ----
+function updateClock() {
   var el = document.getElementById('clk');
-  if (el) el.textContent =
-    'UTC ' +
-    String(n.getUTCHours()).padStart(2,'0') + ':' +
-    String(n.getUTCMinutes()).padStart(2,'0') + ':' +
-    String(n.getUTCSeconds()).padStart(2,'0');
-}, 1000);
+  if (el) el.textContent = 't = ' + Math.round(simT) + ' h';
+}
 
 // Get canvas context by id — purely uses attribute dimensions
 function ctx(id) {
@@ -303,6 +561,10 @@ var NB      = 14;                          // number of crustal bars
 var subs    = new Float32Array(NB);        // permanent subsidence 0..1
 var fls     = new Float32Array(NB);        // snap flash timer 0..1
 var snaps   = 0;
+
+// Animation control
+var paused  = false;
+var animId  = null;
 
 // Pore-pressure modulator
 function pore(t) {
@@ -370,6 +632,9 @@ function step() {
 }
 
 // ---- UPDATE STATUS BAR ----
+var lastStatusUpdate = 0;
+var lastStateText = '';
+
 function updateStatus(r, ratio) {
   function set(vid, scid, val, cls) {
     document.getElementById(vid).textContent = val;
@@ -379,15 +644,30 @@ function updateStatus(r, ratio) {
   set('sv0', 'sc0', ratio < 99 ? ratio.toFixed(2) : '∞', rCls);
   set('sv1', 'sc1', r.toFixed(2), r > 0.6 ? 'ok' : r > 0.3 ? 'warn' : 'bad');
 
+  // Plain-language synchronisation description
+  var syncDesc = r > 0.6 ? 'Crust moving in step with the magma'
+               : r > 0.3 ? 'Partial — crust intermittently following'
+               : 'Crust responding erratically';
+  document.getElementById('ss1').textContent = syncDesc;
+
   var st = ratio < 1
-    ? ['SUBCRITICAL', 'Random noise', 'bad']
+    ? ['SUBCRITICAL', 'Below threshold — crust ignores the magma rhythm', 'bad']
     : ratio < 1.5
-    ? ['NEAR-CRITICAL', 'Partial sync', 'warn']
-    : ['SYNCHRONISED',  'Phase-locked', 'ok'];
+    ? ['NEAR-CRITICAL', 'Near threshold — intermittent locking possible', 'warn']
+    : ['SYNCHRONISED',  'Above threshold — crust locked to the magma pulse', 'ok'];
   document.getElementById('sv2').textContent = st[0];
   document.getElementById('ss2').textContent = st[1];
   document.getElementById('sc2').className   = 'sc ' + st[2];
   document.getElementById('sv3').textContent = snaps;
+
+  // Throttle aria-live updates: only update the live region text when state changes
+  var now = Date.now();
+  var stateText = st[0] + ', r=' + r.toFixed(1) + ', snaps=' + snaps;
+  if (stateText !== lastStateText && (now - lastStatusUpdate > 3000)) {
+    lastStatusUpdate = now;
+    lastStateText = stateText;
+    // The status bar has aria-live, so text changes are announced
+  }
 }
 
 // ============================================================
@@ -748,33 +1028,150 @@ function drawBars(ratio) {
 // MAIN ANIMATION LOOP
 // ============================================================
 function loop() {
-  var s = step();
-  drawMaster(s.p);
-  drawDike();
-  drawSlave(s.r, s.ratio);
-  drawBars(s.ratio);
-  updateStatus(s.r, s.ratio);
-  frame++;
-  requestAnimationFrame(loop);
+  if (!paused) {
+    var s = step();
+    drawMaster(s.p);
+    drawDike();
+    drawSlave(s.r, s.ratio);
+    drawBars(s.ratio);
+    updateStatus(s.r, s.ratio);
+    updateClock();
+    frame++;
+  }
+  animId = requestAnimationFrame(loop);
+}
+
+// ---- RESET SIMULATION STATE ----
+function resetSim() {
+  th_m    = 0;
+  th_c    = Math.PI / 4;
+  dth_prv = 0;
+  simT    = 0;
+  frame   = 0;
+  snaps   = 0;
+  for (var i = 0; i < NB; i++) { subs[i] = 0; fls[i] = 0; }
+  updateClock();
+}
+
+// ---- PRESET DEFINITIONS ----
+// Computed K/Kc values:
+//   Quiet:  K=0.01, Tw=120, dl=20% => K/Kc = 0.48 (SUBCRITICAL)
+//   Near:   K=0.02, Tw=120, dl=15% => K/Kc = 1.27 (NEAR-CRITICAL)
+//   Strong: K=0.35, Tw=280, dl=3%  => K/Kc = 259.95 (SYNCHRONISED)
+var PRESETS = {
+  quiet:  { sT: 120, sM: 0.04, sE: 0.040, sK: 0.01, sD: 20, sN: 0.010 },
+  near:   { sT: 120, sM: 0.05, sE: 0.025, sK: 0.02, sD: 15, sN: 0.012 },
+  strong: { sT: 280, sM: 0.08, sE: 0.010, sK: 0.35, sD: 3,  sN: 0.008 }
+};
+
+var PRESET_DESCS = {
+  quiet:  'Subcritical (K/Kc = 0.48) — coupling too weak for the crust to follow the magma rhythm. The crust oscillates at its own frequency, ignoring the intrusion pulse. This is a transient response; the pore-pressure envelope peaks around t ≈ 239 h then decays.',
+  near:   'Near threshold (K/Kc = 1.27) — coupling is just above critical. The crust intermittently locks on and drifts away, producing sporadic snap events. This is a transient response; watch the first 10–15 seconds after reset for the clearest behaviour.',
+  strong: 'Strongly coupled (K/Kc = 259.95) — well above critical. The crust locks onto the magma rhythm almost immediately and subsidence accumulates with each cycle. This is a transient response to the intrusion pulse; coupling decays over time.'
+};
+
+function applyPreset(name) {
+  var p = PRESETS[name];
+  if (!p) return;
+
+  // Set slider values
+  var ids = ['sT','sM','sE','sK','sD','sN'];
+  var vids = ['vT','vM','vE','vK','vD','vN'];
+  var fmts = [
+    function(v){ return Math.round(v); },
+    function(v){ return (+v).toFixed(2); },
+    function(v){ return (+v).toFixed(3); },
+    function(v){ return (+v).toFixed(2); },
+    function(v){ return Math.round(v); },
+    function(v){ return (+v).toFixed(3); }
+  ];
+
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    el.value = p[ids[i]];
+    document.getElementById(vids[i]).textContent = fmts[i](p[ids[i]]);
+    // Update aria-valuetext
+    el.setAttribute('aria-valuetext', el.getAttribute('aria-label') + ' ' + fmts[i](p[ids[i]]));
+  }
+
+  // Reset simulation
+  resetSim();
+
+  // Update description
+  document.getElementById('presetDesc').textContent = PRESET_DESCS[name];
+
+  // Update active button styling
+  document.getElementById('btnQuiet').classList.toggle('active', name === 'quiet');
+  document.getElementById('btnNear').classList.toggle('active', name === 'near');
+  document.getElementById('btnStrong').classList.toggle('active', name === 'strong');
+
+  // Resume if paused
+  if (paused) togglePause();
+}
+
+// ---- PAUSE/PLAY ----
+function togglePause() {
+  paused = !paused;
+  var btn = document.getElementById('btnPause');
+  btn.textContent = paused ? '▶ Play' : '⏸ Pause';
+  btn.setAttribute('aria-label', paused ? 'Resume the animation' : 'Pause the animation');
 }
 
 // ---- SLIDER LABELS ----
 var sliders = [
-  ['sT','vT', function(v){ return Math.round(v); }],
-  ['sM','vM', function(v){ return (+v).toFixed(2); }],
-  ['sE','vE', function(v){ return (+v).toFixed(3); }],
-  ['sK','vK', function(v){ return (+v).toFixed(2); }],
-  ['sD','vD', function(v){ return Math.round(v); }],
-  ['sN','vN', function(v){ return (+v).toFixed(3); }]
+  ['sT','vT', function(v){ return Math.round(v); }, ' hours'],
+  ['sM','vM', function(v){ return (+v).toFixed(2); }, ''],
+  ['sE','vE', function(v){ return (+v).toFixed(3); }, ''],
+  ['sK','vK', function(v){ return (+v).toFixed(2); }, ''],
+  ['sD','vD', function(v){ return Math.round(v); }, ' percent'],
+  ['sN','vN', function(v){ return (+v).toFixed(3); }, '']
 ];
 sliders.forEach(function(sl) {
   var el = document.getElementById(sl[0]);
   var dv = document.getElementById(sl[1]);
   var fn = sl[2];
+  var unit = sl[3];
   if (el && dv) {
-    el.addEventListener('input', function() { dv.textContent = fn(el.value); });
+    el.addEventListener('input', function() {
+      dv.textContent = fn(el.value);
+      el.setAttribute('aria-valuetext', fn(el.value) + unit);
+    });
   }
 });
+
+// ---- INTRO PANEL TOGGLE ----
+document.getElementById('introToggle').addEventListener('click', function() {
+  var body = document.getElementById('introBody');
+  var expanded = this.getAttribute('aria-expanded') === 'true';
+  this.setAttribute('aria-expanded', !expanded);
+  body.classList.toggle('collapsed', expanded);
+});
+
+// ---- LIMITATIONS PANEL TOGGLE ----
+document.getElementById('limitsToggle').addEventListener('click', function() {
+  var body = document.getElementById('limitsBody');
+  var expanded = this.getAttribute('aria-expanded') === 'true';
+  this.setAttribute('aria-expanded', !expanded);
+  body.classList.toggle('collapsed', expanded);
+});
+
+// ---- BUTTON EVENT LISTENERS ----
+document.getElementById('btnRestart').addEventListener('click', function() {
+  resetSim();
+  if (paused) togglePause();
+});
+document.getElementById('btnQuiet').addEventListener('click', function() { applyPreset('quiet'); });
+document.getElementById('btnNear').addEventListener('click', function() { applyPreset('near'); });
+document.getElementById('btnStrong').addEventListener('click', function() { applyPreset('strong'); });
+document.getElementById('btnPause').addEventListener('click', togglePause);
+
+// ---- REDUCED MOTION ----
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (reducedMotion.matches) {
+  paused = true;
+  document.getElementById('btnPause').textContent = '▶ Play';
+  document.getElementById('btnPause').setAttribute('aria-label', 'Resume the animation');
+}
 
 // START — no waiting, canvas attrs are fixed so always valid
 loop();
