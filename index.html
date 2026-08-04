@@ -25,117 +25,176 @@ body {
   border: 0;
 }
 
-header {
-  background: #0c1220;
+/* ── hero ── */
+.hero {
+  background: linear-gradient(180deg, #0c1220 0%, #07090f 100%);
   border-bottom: 2px solid #223350;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  padding: 48px 20px 40px;
+  text-align: center;
 }
-header h1 {
-  font-size: 1rem;
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: 1.8rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  margin: 0;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
 }
-header h1 em { font-style: normal; color: #f0621a; }
-.hud { font-family: monospace; font-size: 0.72rem; color: #6b8ab0; }
+.hero h1 em { font-style: normal; color: #f0621a; }
+.hero-subtitle {
+  font-size: 0.92rem;
+  color: #6b8ab0;
+  margin-bottom: 20px;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+.hero-summary {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #b8c8e0;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+@media (max-width: 540px) { .hero-stats { grid-template-columns: 1fr; } }
+.hero-stat {
+  background: #0c1220;
+  border: 1px solid #1a2a40;
+  border-radius: 8px;
+  padding: 14px 12px;
+}
+.hero-stat-lbl {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b8ab0;
+  font-family: monospace;
+  margin-bottom: 4px;
+}
+.hero-stat-val {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f0621a;
+}
+.hero-stat-sub {
+  font-size: 0.7rem;
+  color: #6b8ab0;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.hero-nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+.hero-btn.primary {
+  background: #f0621a;
+  color: #fff;
+  border: none;
+}
+.hero-btn.primary:hover { background: #d85515; }
+.hero-btn.secondary {
+  background: transparent;
+  color: #e2eaf8;
+  border: 1px solid #223350;
+}
+.hero-btn.secondary:hover { background: rgba(255,255,255,0.04); }
+.hero-btn:focus-visible { outline: 2px solid #f0621a; outline-offset: 2px; }
 
+/* ── sticky nav ── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #0c1220;
+  border-bottom: 1px solid #1a2a40;
+  padding: 0 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.sticky-nav-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+.sticky-nav a {
+  display: inline-block;
+  padding: 10px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b8ab0;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.sticky-nav a:hover { color: #e2eaf8; }
+.sticky-nav a:focus-visible { outline: 2px solid #f0621a; outline-offset: -2px; }
+
+/* ── page container ── */
 .page {
   max-width: 1060px;
   margin: 0 auto;
-  padding: 16px 16px 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  padding: 0 16px 48px;
 }
 
-/* ── intro panel ── */
-.intro-panel {
-  background: #0c1220;
-  border: 1px solid #1a2a40;
-  border-radius: 10px;
-  overflow: hidden;
+/* ── section structure ── */
+.section {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid #1a2a40;
 }
-.intro-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: transparent;
-  border: none;
-  color: #e2eaf8;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-  width: 100%;
-  text-align: left;
-  font-family: inherit;
-}
-.intro-toggle:hover { background: rgba(240,98,26,0.06); }
-.intro-toggle:focus-visible { outline: 2px solid #f0621a; outline-offset: -2px; }
-.intro-toggle::after {
-  content: '▾';
-  font-size: 0.8rem;
-  transition: transform 0.2s;
-}
-.intro-toggle[aria-expanded="false"]::after { transform: rotate(-90deg); }
-.intro-body {
-  padding: 0 16px 16px;
-  line-height: 1.7;
-  font-size: 0.88rem;
-  color: #b8c8e0;
-}
-.intro-body.collapsed { display: none; }
-.intro-body p { margin-bottom: 10px; }
-.intro-body p:last-child { margin-bottom: 0; }
-
-/* ── limitations panel ── */
-.limits-panel {
-  background: #0c1220;
-  border: 1px solid #3a2a20;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.limits-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: transparent;
-  border: none;
-  color: #f5c842;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  width: 100%;
-  text-align: left;
-  font-family: inherit;
-}
-.limits-toggle:hover { background: rgba(245,200,66,0.04); }
-.limits-toggle:focus-visible { outline: 2px solid #f5c842; outline-offset: -2px; }
-.limits-toggle::after {
-  content: '▾';
-  font-size: 0.8rem;
-  transition: transform 0.2s;
-}
-.limits-toggle[aria-expanded="false"]::after { transform: rotate(-90deg); }
-.limits-body {
-  padding: 0 16px 16px;
-  line-height: 1.7;
-  font-size: 0.84rem;
-  color: #b8c8e0;
-}
-.limits-body.collapsed { display: none; }
-.limits-body ul {
-  margin: 0;
-  padding-left: 1.2em;
-}
-.limits-body li {
+.section:last-child { border-bottom: none; }
+.section-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f0621a;
+  font-family: monospace;
   margin-bottom: 8px;
+}
+.section h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.section-lead {
+  font-size: 0.88rem;
+  color: #b8c8e0;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 720px;
+}
+
+/* ── simulation time display ── */
+.hud {
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #6b8ab0;
+  text-align: right;
+  margin-bottom: 10px;
 }
 
 /* ── status bar ── */
@@ -143,6 +202,7 @@ header h1 em { font-style: normal; color: #f0621a; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
+  margin-bottom: 14px;
 }
 @media (max-width: 580px) { .sbar { grid-template-columns: 1fr 1fr; } }
 
@@ -185,8 +245,7 @@ header h1 em { font-style: normal; color: #f0621a; }
 .cbody { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .ctag  { font-family: monospace; font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: #f0621a; }
 .ctag.tl { color: #1fb8c8; }
-
-h2.ctitle  { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; margin: 0; }
+h3.ctitle  { font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.25; margin: 0; }
 .cdesc   { font-size: 0.82rem; line-height: 1.65; color: #6b8ab0; }
 .cdesc strong { color: #e2eaf8; }
 
@@ -302,29 +361,175 @@ input[type=range]::-webkit-slider-thumb {
 input[type=range].tl::-webkit-slider-thumb { background: #1fb8c8; }
 input[type=range].tl:focus-visible { outline-color: #1fb8c8; }
 
+/* ── results tabs ── */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #1a2a40;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.tab-btn {
+  padding: 10px 18px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6b8ab0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab-btn:hover { color: #e2eaf8; }
+.tab-btn.active { color: #f0621a; border-bottom-color: #f0621a; }
+.tab-btn:focus-visible { outline: 2px solid #f0621a; outline-offset: -2px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.tab-figure {
+  background: #0c1220;
+  border: 1px solid #1a2a40;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.tab-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.tab-figure figcaption {
+  font-size: 0.82rem;
+  color: #b8c8e0;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ── data tables ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin: 16px 0;
+}
+.data-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: #111827;
+  color: #6b8ab0;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid #223350;
+}
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #1a2a40;
+  color: #b8c8e0;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* ── sensitivity badges ── */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.badge.high { background: rgba(239,68,68,0.15); color: #ef4444; }
+.badge.medium { background: rgba(245,200,66,0.12); color: #f5c842; }
+.badge.low { background: rgba(34,201,122,0.12); color: #22c97a; }
+
+/* ── equations ── */
+.eq-block {
+  background: #0c1220;
+  border: 1px solid #1a2a40;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+.eq-main {
+  font-family: 'Times New Roman', 'Cambria Math', serif;
+  font-size: 1.1rem;
+  color: #e2eaf8;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+.eq-main sub { font-size: 0.7em; }
+.eq-main sup { font-size: 0.7em; }
+.eq-gloss {
+  font-size: 0.78rem;
+  color: #6b8ab0;
+  line-height: 1.7;
+}
+.eq-gloss dt {
+  font-family: 'Times New Roman', serif;
+  color: #b8c8e0;
+  display: inline;
+  font-weight: 600;
+}
+.eq-gloss dd {
+  display: inline;
+  margin: 0 0 0 4px;
+}
+.eq-gloss dd::after { content: ''; display: block; margin-bottom: 4px; }
+.eq-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6888a8;
+  font-family: monospace;
+  margin-bottom: 8px;
+}
+.eq-source {
+  font-size: 0.7rem;
+  color: #6488a6;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ── footer ── */
 footer {
   background: #0c1220;
   border-top: 1px solid #1a2a40;
-  padding: 12px 20px;
-  font-family: monospace;
-  font-size: 0.65rem;
+  padding: 24px 20px;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.footer-attribution {
+  font-size: 0.88rem;
+  color: #e2eaf8;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.footer-attribution-sub {
+  font-size: 0.78rem;
   color: #6b8ab0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  margin-bottom: 16px;
 }
 .footer-relevance {
-  font-family: 'Segoe UI', Arial, sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: #b8c8e0;
   line-height: 1.6;
   font-style: italic;
+  margin-bottom: 16px;
+}
+.footer-note {
+  font-size: 0.74rem;
+  color: #6b8ab0;
+  line-height: 1.6;
+  margin-bottom: 12px;
 }
 .footer-citations {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px;
+  font-family: monospace;
+  font-size: 0.62rem;
+  color: #6b8ab0;
+  line-height: 1.8;
 }
 
 /* ── reduced motion ── */
@@ -335,22 +540,72 @@ footer {
 </head>
 <body>
 
-<header>
-  <h1>Harrat <em>Lunayyir</em> — Magma Sync Model</h1>
-  <div class="hud" id="clk" aria-live="off" aria-atomic="true">t = 0 h</div>
-</header>
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Harrat <em>Lunayyir</em> — Magma Sync Model</h1>
+    <div class="hero-subtitle">Kuramoto Phase-Coupled Oscillator · 2009 Dike Intrusion · Saudi Arabia</div>
+    <p class="hero-summary">This page explores whether earthquake bursts during the 2009 Harrat Lunayyir dike intrusion show signs of synchronisation — the magma column and brittle crust falling into a shared rhythm. It presents a two-oscillator reduction of the N-segment Kuramoto model described in the accompanying analysis, letting you see and interact with the coupling dynamics in real time.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-lbl">Critical coupling K<sub>c</sub></div>
+        <div class="hero-stat-val">0.0266 <span style="font-size:0.6em;font-weight:400;">rad/h</span></div>
+        <div class="hero-stat-sub">threshold for synchronisation onset</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-lbl">Best-fit K / K<sub>c</sub></div>
+        <div class="hero-stat-val">1.86</div>
+        <div class="hero-stat-sub"><strong style="color:#ef4444;">range 0.30–6.00</strong> across plausible inputs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-lbl">Order parameter r</div>
+        <div class="hero-stat-val">0.40</div>
+        <div class="hero-stat-sub">partial synchronisation</div>
+      </div>
+    </div>
+    <nav class="hero-nav" aria-label="Quick navigation">
+      <a href="#event" class="hero-btn secondary">See the 2009 event</a>
+      <a href="#simulation" class="hero-btn primary">Run the model</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════ STICKY NAV ═══════════════════ -->
+<nav class="sticky-nav" aria-label="Section navigation">
+  <div class="sticky-nav-inner">
+    <a href="#event">The 2009 Event</a>
+    <a href="#simulation">Simulation</a>
+    <a href="#results">Results</a>
+    <a href="#sensitivity">Sensitivity</a>
+    <a href="#equations">Equations</a>
+  </div>
+</nav>
 
 <div class="page">
 
-  <!-- INTRODUCTION -->
-  <div class="intro-panel">
-    <button class="intro-toggle" id="introToggle" aria-expanded="true" aria-controls="introBody">What is this?</button>
-    <div class="intro-body" id="introBody">
-      <p>In 2009, a dike intrusion beneath <strong>Harrat Lunayyir</strong> in northwest Saudi Arabia — a crack filled with rising molten basalt, approximately 10 km long with a maximum opening of 2–4 m, pushing up from roughly 20 km depth — produced a swarm of roughly 30,000 earthquakes over several months. The largest event, on 19 May 2009, reached ML 5.4 (Mw 5.7). More than 30,000 people were evacuated from a 40 km radius, including the town of Al Ays. Surface deformation produced a graben roughly 8–10 km long and up to about 1 m deep.</p>
-      <p>This model explores a specific question: <strong>why does the brittle crust sometimes fall into step with the rhythm of magma movement below, and sometimes not?</strong> It treats the magma column as a driving oscillator and the surrounding crust as a second oscillator that may or may not synchronise — depending on how strongly pressure pulses are transmitted across the boundary. The behaviour is a transient response to an intrusion pulse, not a steady state.</p>
-      <p>Use the <strong>preset buttons</strong> below to see three distinct regimes, or drag the sliders to explore the parameter space yourself. Press <strong>Restart pulse</strong> to replay the intrusion from the beginning.</p>
-    </div>
-  </div>
+<!-- ═══════════════════ §1 THE 2009 INTRUSION ═══════════════════ -->
+<section class="section" id="event">
+  <div class="section-eyebrow">Section 01</div>
+  <h2>The 2009 Intrusion</h2>
+  <p class="section-lead">In spring 2009, a dike intrusion beneath Harrat Lunayyir produced one of the most significant seismic swarms ever recorded in Saudi Arabia.</p>
+
+  <p style="font-size:0.86rem; line-height:1.75; color:#b8c8e0; margin-bottom:14px;">A crack filled with rising molten basalt — approximately <strong>10 km long</strong> with a maximum opening of <strong>2–4 m</strong>, pushing up from roughly <strong>20 km depth</strong> — produced a swarm of roughly <strong>30,000 earthquakes</strong> over several months. The largest event, on <strong>19 May 2009</strong>, reached <strong>ML 5.4 (Mw 5.7)</strong>.</p>
+
+  <p style="font-size:0.86rem; line-height:1.75; color:#b8c8e0; margin-bottom:14px;">More than <strong>30,000 people</strong> were evacuated from a 40 km radius, including the town of <strong>Al Ays</strong>, about 40 km southeast. Surface deformation produced a graben roughly <strong>8–10 km long</strong> and up to about <strong>1 m deep</strong>.</p>
+
+  <p style="font-size:0.86rem; line-height:1.75; color:#b8c8e0;">The earthquake count has been proposed to come in bursts — roughly 10 recognisable peaks over 3,500 hours, each approximately 275 hours apart. This pattern is speculative: the source authors (Mukhopadhyay et al. 2013) explicitly use the word "speculate" when identifying these peaks, and their preferred explanation is pore-pressure diffusion rather than oscillator coupling. This model asks: <em>if</em> those bursts are a physical oscillation, what does the coupling strength tell us?</p>
+</section>
+
+<!-- ═══════════════════ §2 LIVE SIMULATION ═══════════════════ -->
+<section class="section" id="simulation">
+  <div class="section-eyebrow">Section 02</div>
+  <h2>Live Simulation</h2>
+  <p class="section-lead">An interactive two-oscillator model showing how the magma column (master) can drive the brittle crust (slave) into synchronised motion — or fail to, depending on the coupling strength.</p>
+
+  <p style="font-size:0.78rem; color:#6b8ab0; line-height:1.6; margin-bottom:18px; padding:10px 14px; background:#111827; border-radius:6px; border-left:3px solid #f5c842;"><strong style="color:#f5c842;">Note:</strong> This page simulates a <strong>two-oscillator reduction</strong> (one master magma column, one slave crust) of the N = 10 segment Kuramoto chain described in the accompanying analysis document. The master oscillator's wagging dynamics derive from the magma-wagging model (Bercovici et al. 2013); the slave coupling is an Adler-type equation derived from Kuramoto theory. The two systems are related but not identical.</p>
+
+  <!-- Elapsed time -->
+  <div class="hud" id="clk" aria-live="off" aria-atomic="true">t = 0 h</div>
 
   <!-- STATUS -->
   <div class="sbar" role="status" aria-live="polite" aria-atomic="true" id="statusBar">
@@ -378,13 +633,11 @@ footer {
 
   <!-- PENDULUMS -->
   <div class="pgrid">
-
-    <!-- MASTER -->
     <div class="card">
       <div class="cbar or"></div>
       <div class="cbody">
         <div class="ctag">Part 01 · Master Oscillator</div>
-        <h2 class="ctitle">The Drummer — Magma Column</h2>
+        <h3 class="ctitle">The Drummer — Magma Column</h3>
         <canvas id="cM" width="460" height="200" aria-label="Animation of the magma column oscillating like a pendulum, driven by gas pressure."></canvas>
         <p class="sr-only">A pendulum animation representing the magma column swinging back and forth. The bob glows orange, representing hot magma. The swing amplitude reflects the current gas Mach number and damping.</p>
         <canvas id="cD" width="460" height="150" aria-label="Cross-section of the dike showing lateral pressure pulses radiating into surrounding rock."></canvas>
@@ -396,13 +649,11 @@ footer {
         </div>
       </div>
     </div>
-
-    <!-- SLAVE -->
     <div class="card">
       <div class="cbar tl"></div>
       <div class="cbody">
         <div class="ctag tl">Part 02 · Slave Oscillator</div>
-        <h2 class="ctitle" style="color:#4dd8e8">The Drum — Brittle Crust</h2>
+        <h3 class="ctitle" style="color:#4dd8e8">The Drum — Brittle Crust</h3>
         <canvas id="cS" width="460" height="200" aria-label="Animation of the brittle crust oscillating. Colour changes from grey to teal when synchronised with the magma."></canvas>
         <p class="sr-only">A pendulum animation representing the brittle crust. When synchronised with the magma column, the bob glows teal and crack lines appear. When unsynchronised, it appears grey and moves independently.</p>
         <canvas id="cB" width="460" height="150" aria-label="Bar chart showing crustal deformation. Bright bars are live oscillation; dark bases are permanent subsidence."></canvas>
@@ -414,16 +665,13 @@ footer {
         </div>
       </div>
     </div>
-
   </div>
 
   <!-- CONTROLS -->
-  <div class="card">
+  <div class="card" style="margin-top:14px;">
     <div class="cbar ml"></div>
     <div class="cbody">
       <div class="ctag">Model Controls</div>
-
-      <!-- Presets and restart -->
       <div class="preset-bar">
         <button class="restart-btn" id="btnRestart" aria-label="Restart the intrusion pulse from the beginning">⟳ Restart pulse</button>
         <button class="preset-btn" id="btnQuiet" aria-label="Preset: Quiet system — subcritical, crust not following">Quiet system</button>
@@ -432,75 +680,210 @@ footer {
         <button class="pause-btn" id="btnPause" aria-label="Pause or resume the animation">⏸ Pause</button>
       </div>
       <div class="preset-desc" id="presetDesc">Select a preset to see a distinct dynamical regime, or drag the sliders below. Each preset restarts the intrusion pulse from t = 0.</div>
-
-      <!-- Sliders -->
       <div class="sgrid">
-        <div class="sl">
-          <div class="slhdr"><span class="slname">Magma column rhythm</span><span class="slval" id="vT">240</span></div>
-          <span class="slsym">T, hours</span>
-          <label for="sT" class="sr-only">Magma column rhythm (period T in hours)</label>
-          <input type="range" id="sT" min="120" max="400" step="10" value="240" aria-label="Magma column rhythm" aria-valuetext="240 hours">
-          <div class="slhint">How long one full oscillation of the magma column takes</div>
-        </div>
-        <div class="sl">
-          <div class="slhdr"><span class="slname">Gas content of the magma</span><span class="slval" id="vM">0.05</span></div>
-          <span class="slsym">Mach no. M</span>
-          <label for="sM" class="sr-only">Gas content of the magma (Mach number M)</label>
-          <input type="range" id="sM" min="0.01" max="0.25" step="0.01" value="0.05" aria-label="Gas content of the magma" aria-valuetext="Mach 0.05">
-          <div class="slhint">Higher gas content drives stronger oscillation of the column</div>
-        </div>
-        <div class="sl">
-          <div class="slhdr"><span class="slname">Resistance from surrounding rock</span><span class="slval" id="vE">0.020</span></div>
-          <span class="slsym">damping η</span>
-          <label for="sE" class="sr-only">Resistance from surrounding rock (damping eta)</label>
-          <input type="range" id="sE" min="0.005" max="0.08" step="0.005" value="0.020" aria-label="Resistance from surrounding rock" aria-valuetext="eta 0.020">
-          <div class="slhint">How quickly the rock absorbs energy from the oscillation</div>
-        </div>
-        <div class="sl">
-          <div class="slhdr"><span class="slname">Grip between magma and crust</span><span class="slval tl" id="vK">0.15</span></div>
-          <span class="slsym">coupling K</span>
-          <label for="sK" class="sr-only">Grip between magma and crust (coupling K)</label>
-          <input type="range" class="tl" id="sK" min="0.01" max="0.50" step="0.01" value="0.15" aria-label="Grip between magma and crust" aria-valuetext="K 0.15">
-          <div class="slhint">How strongly pressure pulses from the dike are transmitted into the surrounding rock</div>
-        </div>
-        <div class="sl">
-          <div class="slhdr"><span class="slname">Mismatch in natural rhythms</span><span class="slval tl" id="vD">4</span></div>
-          <span class="slsym">detuning δ, %</span>
-          <label for="sD" class="sr-only">Mismatch in natural rhythms (detuning delta percent)</label>
-          <input type="range" class="tl" id="sD" min="0" max="20" step="1" value="4" aria-label="Mismatch in natural rhythms" aria-valuetext="delta 4 percent">
-          <div class="slhint">How different the crust's own frequency is from the magma's — larger mismatch makes locking harder</div>
-        </div>
-        <div class="sl">
-          <div class="slhdr"><span class="slname">Background randomness</span><span class="slval tl" id="vN">0.010</span></div>
-          <span class="slsym">noise σ</span>
-          <label for="sN" class="sr-only">Background randomness (noise sigma)</label>
-          <input type="range" class="tl" id="sN" min="0.002" max="0.04" step="0.002" value="0.010" aria-label="Background randomness" aria-valuetext="sigma 0.010">
-          <div class="slhint">Random perturbations from tectonic stress, fluid migration, and other sources</div>
-        </div>
+        <div class="sl"><div class="slhdr"><span class="slname">Magma column rhythm</span><span class="slval" id="vT">240</span></div><span class="slsym">T, hours</span><label for="sT" class="sr-only">Magma column rhythm (period T in hours)</label><input type="range" id="sT" min="120" max="400" step="10" value="240" aria-label="Magma column rhythm" aria-valuetext="240 hours"><div class="slhint">How long one full oscillation of the magma column takes</div></div>
+        <div class="sl"><div class="slhdr"><span class="slname">Gas content of the magma</span><span class="slval" id="vM">0.05</span></div><span class="slsym">Mach no. M</span><label for="sM" class="sr-only">Gas content of the magma (Mach number M)</label><input type="range" id="sM" min="0.01" max="0.25" step="0.01" value="0.05" aria-label="Gas content of the magma" aria-valuetext="Mach 0.05"><div class="slhint">Higher gas content drives stronger oscillation of the column</div></div>
+        <div class="sl"><div class="slhdr"><span class="slname">Resistance from surrounding rock</span><span class="slval" id="vE">0.020</span></div><span class="slsym">damping η</span><label for="sE" class="sr-only">Resistance from surrounding rock (damping eta)</label><input type="range" id="sE" min="0.005" max="0.08" step="0.005" value="0.020" aria-label="Resistance from surrounding rock" aria-valuetext="eta 0.020"><div class="slhint">How quickly the rock absorbs energy from the oscillation</div></div>
+        <div class="sl"><div class="slhdr"><span class="slname">Grip between magma and crust</span><span class="slval tl" id="vK">0.15</span></div><span class="slsym">coupling K</span><label for="sK" class="sr-only">Grip between magma and crust (coupling K)</label><input type="range" class="tl" id="sK" min="0.01" max="0.50" step="0.01" value="0.15" aria-label="Grip between magma and crust" aria-valuetext="K 0.15"><div class="slhint">How strongly pressure pulses from the dike are transmitted into the surrounding rock</div></div>
+        <div class="sl"><div class="slhdr"><span class="slname">Mismatch in natural rhythms</span><span class="slval tl" id="vD">4</span></div><span class="slsym">detuning δ, %</span><label for="sD" class="sr-only">Mismatch in natural rhythms (detuning delta percent)</label><input type="range" class="tl" id="sD" min="0" max="20" step="1" value="4" aria-label="Mismatch in natural rhythms" aria-valuetext="delta 4 percent"><div class="slhint">How different the crust's own frequency is from the magma's — larger mismatch makes locking harder</div></div>
+        <div class="sl"><div class="slhdr"><span class="slname">Background randomness</span><span class="slval tl" id="vN">0.010</span></div><span class="slsym">noise σ</span><label for="sN" class="sr-only">Background randomness (noise sigma)</label><input type="range" class="tl" id="sN" min="0.002" max="0.04" step="0.002" value="0.010" aria-label="Background randomness" aria-valuetext="sigma 0.010"><div class="slhint">Random perturbations from tectonic stress, fluid migration, and other sources</div></div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- LIMITATIONS -->
-  <div class="limits-panel">
-    <button class="limits-toggle" id="limitsToggle" aria-expanded="true" aria-controls="limitsBody">⚠ What this model does not show</button>
-    <div class="limits-body" id="limitsBody">
-      <ul>
-        <li>The model is fitted to a <strong>synthetic catalogue</strong> built from published constraints (Pallister et al. 2010; Mukhopadhyay et al. 2013), not to the real SGS event catalogue.</li>
-        <li>The number of independent oscillating segments is an <strong>assumption</strong>, not something any paper reports.</li>
-        <li>The coupling result is <strong>not robust</strong> to the uncertain inputs: best-fit K/K<sub>c</sub> ranges from 0.30 to 6.00 across the plausible range of inputs, meaning the system could sit anywhere from subcritical to strongly supercritical.</li>
-        <li>Testing it properly would require the full SGS earthquake catalogue with precise hypocentre locations.</li>
-      </ul>
-    </div>
+<!-- ═══════════════════ §3 RESULTS ═══════════════════ -->
+<section class="section" id="results">
+  <div class="section-eyebrow">Section 03</div>
+  <h2>Model Results</h2>
+  <p class="section-lead">The Kuramoto model was fitted to a synthetic earthquake catalogue built from published constraints. These figures show the fit — and where it falls short.</p>
+
+  <div class="tab-bar" role="tablist" aria-label="Result figures">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-order" id="tab-order">Order parameter r(t)</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-misfit" id="tab-misfit">Misfit landscape</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fit" id="tab-fit">Kuramoto fit</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-intervals" id="tab-intervals">Interval distributions</button>
   </div>
 
-</div>
+  <div class="tab-panel active" role="tabpanel" id="panel-order" aria-labelledby="tab-order">
+    <figure class="tab-figure">
+      <img src="figure_order_param.png" alt="Line chart showing the Kuramoto order parameter r over time for three coupling regimes: subcritical (K less than K_c, r stays near 0), near-critical (K approximately equal to K_c, r fluctuates around 0.3–0.5), and supercritical (K greater than K_c, r rises toward 0.8–1.0). The three curves are clearly separated, demonstrating the phase transition.">
+      <figcaption><strong>What this shows:</strong> The order parameter r measures how synchronised the oscillators are. Below the critical coupling (K &lt; K<sub>c</sub>), the system stays incoherent. Above it, the oscillators progressively lock into a shared rhythm. The best-fit value for Harrat Lunayyir (K/K<sub>c</sub> = 1.86) sits in the partially synchronised regime where r ≈ 0.40.</figcaption>
+    </figure>
+  </div>
 
+  <div class="tab-panel" role="tabpanel" id="panel-misfit" aria-labelledby="tab-misfit">
+    <figure class="tab-figure">
+      <img src="figure_misfit.png" alt="Plot of model misfit (vertical axis) against coupling ratio K/K_c (horizontal axis). The curve shows a clear minimum at K/K_c = 1.86, indicating the best-fit coupling strength. The misfit rises steeply for K/K_c below 1 and gradually for K/K_c above 3.">
+      <figcaption><strong>What this shows:</strong> A grid search over coupling strength finds the best fit at K/K<sub>c</sub> = 1.86 — just above the synchronisation threshold. This is the single headline number from the model, but the sensitivity analysis (below) shows it ranges from 0.30 to 6.00 depending on uncertain inputs.</figcaption>
+    </figure>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="panel-fit" aria-labelledby="tab-fit">
+    <figure class="tab-figure">
+      <img src="figure_kuramoto_fit.png" alt="Time-series comparison showing the synthetic earthquake catalogue burst rate as grey bars and the Kuramoto model prediction as an orange line. The model captures the general pattern of burst peaks but does not reproduce every individual peak exactly.">
+      <figcaption><strong>What this shows:</strong> The Kuramoto model's predicted burst rate overlaid on the synthetic catalogue. The model captures the overall pattern of periodic bursts but does not reproduce every individual peak — expected, given the stochastic nature of the system.</figcaption>
+    </figure>
+  </div>
+
+  <div class="tab-panel" role="tabpanel" id="panel-intervals" aria-labelledby="tab-intervals">
+    <figure class="tab-figure">
+      <img src="figure_intervals.png" alt="Histogram comparing inter-burst interval distributions. The synthetic catalogue shows a mean interval of 154 hours (21 burst peaks detected). The Kuramoto model produces a mean of 181 hours. Both distributions are broad and overlapping but their means differ by about 17 percent.">
+      <figcaption><strong>What this shows:</strong> The distribution of time gaps between successive burst peaks. The synthetic catalogue found 21 peaks with a mean interval of 154 h; the Kuramoto model produces a mean of 181 h. Note: the published analysis (Mukhopadhyay et al. 2013) identified only ~10 peaks at ~275 h — the discrepancy is real and reflects different detection thresholds and catalogue construction methods.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Comparison table -->
+  <h3 style="font-size:0.92rem; margin-top:28px; margin-bottom:12px;">Synthetic catalogue vs published values</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>Statistic</th><th>Synthetic catalogue</th><th>Mukhopadhyay et al. (2013)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Burst peaks found</td><td>21</td><td>~10</td></tr>
+      <tr><td>Mean interval</td><td>154 h</td><td>~275 h</td></tr>
+      <tr><td>CV of intervals</td><td>33%</td><td>~25%</td></tr>
+      <tr><td>ω<sub>mean</sub></td><td>0.04091 rad/h</td><td>0.02285 rad/h</td></tr>
+      <tr><td>σ<sub>ω</sub></td><td>0.01332 rad/h</td><td>0.00572 rad/h</td></tr>
+      <tr><td>K<sub>c</sub> = 2σ<sub>ω</sub></td><td>0.02663 rad/h</td><td>0.01143 rad/h</td></tr>
+      <tr><td>Best-fit K/K<sub>c</sub></td><td>1.86</td><td>~1–2 (estimated)</td></tr>
+      <tr><td>Order parameter r</td><td>0.40</td><td>~0.47 (estimated)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.78rem; color:#6b8ab0; line-height:1.6; margin-top:8px;">The synthetic catalogue detects more burst peaks at shorter intervals than the published analysis. This discrepancy is genuine — it reflects the difference between a physically-generated synthetic catalogue and manual peak identification in observed data. The model is fitted to the synthetic catalogue, not to the real SGS event catalogue.</p>
+</section>
+
+<!-- ═══════════════════ §4 SENSITIVITY & LIMITATIONS ═══════════════════ -->
+<section class="section" id="sensitivity">
+  <div class="section-eyebrow">Section 04</div>
+  <h2>Sensitivity &amp; Limitations</h2>
+  <p class="section-lead">The best-fit coupling ratio (K/K<sub>c</sub> = 1.86) is not robust — it ranges from 0.30 to 6.00 depending on which values are assumed for inputs that no paper has measured.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Input</th><th>Nominal</th><th>Range tested</th><th>K/K<sub>c</sub> range</th><th>Sensitivity</th><th>Key finding</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Pore diffusivity D</td><td>0.1 m²/s</td><td>0.05–0.30 m²/s</td><td>0.30–3.90</td><td><span class="badge high">HIGH</span></td><td>Controls how quickly events spread outward; changes pulse timing</td></tr>
+      <tr><td>Seismicity decay timescale τ</td><td>1500 h</td><td>500–3000 h</td><td>0.30–3.90</td><td><span class="badge high">HIGH</span></td><td>Unmeasured in all three source papers; dominant uncertainty source</td></tr>
+      <tr><td>Number of oscillators N</td><td>10</td><td>5–20</td><td>0.30–6.00</td><td><span class="badge high">HIGH</span></td><td>Small N produces under-synchronised behaviour; N = 10–15 gives stable results</td></tr>
+      <tr><td>Noise amplitude</td><td>5% of ω<sub>mean</sub></td><td>1%–15%</td><td>2.40–3.90</td><td><span class="badge medium">MEDIUM</span></td><td>Moderate noise disrupts burst coherence; K/K<sub>c</sub> shifts by ~30%</td></tr>
+      <tr><td>Gutenberg-Richter b-value</td><td>0.96</td><td>0.70–1.30</td><td>3.90–3.90</td><td><span class="badge low">LOW</span></td><td>Affects magnitudes only, not timing; K/K<sub>c</sub> unchanged</td></tr>
+      <tr><td>Shallow depth fraction</td><td>60%</td><td>40%–80%</td><td>3.90–3.90</td><td><span class="badge low">LOW</span></td><td>Depth distribution does not affect pulse timing or K/K<sub>c</sub></td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:24px; padding:14px 16px; background:#111827; border-radius:8px; border-left:3px solid #ef4444;">
+    <p style="font-size:0.86rem; color:#e2eaf8; font-weight:600; margin-bottom:8px;">Headline conclusion</p>
+    <p style="font-size:0.82rem; color:#b8c8e0; line-height:1.7;">The best-fit K/K<sub>c</sub> ranges from <strong>0.30 to 6.00</strong> across all inputs tested. The system could be subcritical, critical, or supercritical depending on the values assumed for τ (seismicity decay timescale) and D (pore diffusivity) — both of which are unmeasured or weakly constrained in every source paper. The conclusion that the system is "partially synchronised near the critical point" is <strong>not robust</strong>.</p>
+  </div>
+
+  <h3 style="font-size:0.92rem; margin-top:28px; margin-bottom:12px;">Additional limitations</h3>
+  <ul style="font-size:0.82rem; color:#b8c8e0; line-height:1.8; padding-left:1.2em;">
+    <li>The model is fitted to a <strong>synthetic catalogue</strong> built from published constraints, not to the real SGS event catalogue.</li>
+    <li>In the full N-segment model (described in the accompanying analysis), the number of independent oscillating segments is an <strong>assumption</strong> — no published evidence supports N independent spatial units along the dike strike.</li>
+    <li>The burst pulses themselves are speculative: Mukhopadhyay et al. (2013) use the word "speculate" when identifying them.</li>
+    <li>Testing properly would require the full SGS earthquake catalogue with precise hypocentre locations.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════ §5 GOVERNING EQUATIONS ═══════════════════ -->
+<section class="section" id="equations">
+  <div class="section-eyebrow">Section 05</div>
+  <h2>Governing Equations</h2>
+  <p class="section-lead">The mathematics behind the model, presented last so the reader has context from the sections above.</p>
+
+  <!-- Kuramoto equation -->
+  <div class="eq-block">
+    <div class="eq-label">The Kuramoto equation (N-oscillator chain)</div>
+    <div class="eq-main">
+      dθ<sub>i</sub>/dt = ω<sub>i</sub> + (K/N) · Σ<sub>j</sub> A<sub>ij</sub> · sin(θ<sub>j</sub> − θ<sub>i</sub>) + ξ<sub>i</sub>(t)
+    </div>
+    <dl class="eq-gloss">
+      <dt>θ<sub>i</sub></dt><dd>— phase of dike segment i (one full revolution = one burst pulse)</dd>
+      <dt>ω<sub>i</sub></dt><dd>— natural frequency of segment i, drawn from a Lorentzian distribution with spread σ<sub>ω</sub></dd>
+      <dt>K</dt><dd>— coupling strength (rad/h); how strongly neighbouring segments interact</dd>
+      <dt>A<sub>ij</sub></dt><dd>— adjacency: 1 if segments i, j are neighbours along the dike strike; 0 otherwise</dd>
+      <dt>sin(θ<sub>j</sub> − θ<sub>i</sub>)</dt><dd>— pulls segment i toward j when j is ahead; zero when in phase</dd>
+      <dt>ξ<sub>i</sub>(t)</dt><dd>— white noise from pore-pressure fluctuations</dd>
+    </dl>
+    <div class="eq-source">Source: Kuramoto (1984); Strogatz (2000)</div>
+  </div>
+
+  <!-- Order parameter -->
+  <div class="eq-block">
+    <div class="eq-label">Order parameter</div>
+    <div class="eq-main">
+      r(t) · e<sup>iψ(t)</sup> = (1/N) · Σ<sub>j</sub> e<sup>iθ<sub>j</sub>(t)</sup>
+    </div>
+    <dl class="eq-gloss">
+      <dt>r = 0</dt><dd>— phases uniformly spread; completely incoherent (no synchronisation)</dd>
+      <dt>r = 1</dt><dd>— all phases identical; perfect synchronisation</dd>
+      <dt>r ≈ 0.5</dt><dd>— partial sync; regular bursts with variability</dd>
+    </dl>
+  </div>
+
+  <!-- Synchronisation transition -->
+  <div class="eq-block">
+    <div class="eq-label">Synchronisation transition</div>
+    <div class="eq-main">
+      K<sub>c</sub> = 2 · σ<sub>ω</sub>
+    </div>
+    <dl class="eq-gloss">
+      <dt>K &lt; K<sub>c</sub></dt><dd>— incoherent; r → 0 as N grows</dd>
+      <dt>K &gt; K<sub>c</sub></dt><dd>— partial sync; r → √(1 − K<sub>c</sub>/K)</dd>
+    </dl>
+    <p style="font-size:0.78rem; color:#6b8ab0; margin-top:8px; line-height:1.6;">This is a second-order phase transition — mathematically identical to the mean-field Ising model. The order parameter r plays the role of magnetisation; K/K<sub>c</sub> plays the role of reduced temperature. For Harrat Lunayyir: K<sub>c</sub> = 2 × σ<sub>ω</sub> = 0.02663 rad/h.</p>
+  </div>
+
+  <!-- Two-oscillator reduction (this page) -->
+  <div class="eq-block" style="border-color:#f0621a44;">
+    <div class="eq-label">Two-oscillator reduction (this page)</div>
+    <p style="font-size:0.78rem; color:#6b8ab0; margin-bottom:12px;">The simulation above runs a simplified two-body version: one master (magma column) and one slave (brittle crust).</p>
+
+    <div class="eq-main" style="margin-bottom:6px;">
+      <strong style="color:#f0621a;">Master (magma column):</strong><br>
+      dθ<sub>m</sub>/dt = ω<sub>m</sub> + ½M² sin(2θ<sub>m</sub>) − η · (dθ<sub>m</sub>/dt)<sub>prev</sub> + σ · noise
+    </div>
+    <dl class="eq-gloss">
+      <dt>ω<sub>m</sub> = 2π/T</dt><dd>— natural wagging frequency of the magma column</dd>
+      <dt>½M² sin(2θ<sub>m</sub>)</dt><dd>— Bernoulli forcing from gas flow through the permeable annulus</dd>
+      <dt>η</dt><dd>— viscous damping from surrounding rock</dd>
+    </dl>
+    <div class="eq-source">Master oscillator source: Bercovici, D., Jellinek, A.M., Michaut, C., Roman, D.C. &amp; Morse, R. (2013). Volcanic tremors and magma wagging: gas flux interactions and forcing mechanism. <em>Geophysical Journal International</em>, 195(2), 1001–1022.</div>
+
+    <div class="eq-main" style="margin-top:16px; margin-bottom:6px;">
+      <strong style="color:#1fb8c8;">Slave (brittle crust):</strong><br>
+      dθ<sub>c</sub>/dt = ω<sub>c</sub> + K · c(t) · sin(θ<sub>m</sub> − θ<sub>c</sub>) + σ · noise
+    </div>
+    <dl class="eq-gloss">
+      <dt>ω<sub>c</sub> = ω<sub>m</sub>(1 + δ)</dt><dd>— crust natural frequency, detuned by δ from the magma</dd>
+      <dt>K · c(t) · sin(θ<sub>m</sub> − θ<sub>c</sub>)</dt><dd>— Adler coupling: pulls crust toward magma phase, gated by pore-pressure envelope c(t)</dd>
+      <dt>c(t) = e<sup>−t/1500</sup>(1 − e<sup>−t/80</sup>)</dt><dd>— pore-pressure modulator; peaks at t ≈ 239 h then decays (the intrusion is transient)</dd>
+    </dl>
+    <div class="eq-source">Slave coupling source: Adler equation, a two-oscillator reduction of the Kuramoto model (Kuramoto 1984; Strogatz 2000).</div>
+  </div>
+
+  <p style="font-size:0.82rem; color:#b8c8e0; line-height:1.7; margin-top:16px;">The relationship between the two formulations: the general Kuramoto equation (above) governs N coupled segments along the dike. This page runs a two-body reduction where one oscillator (master) is driven by the magma-wagging physics of Bercovici et al. (2013) and the other (slave) follows via an Adler-type coupling term. The master is not Kuramoto-derived — it comes from the magma-wagging literature. Only the slave coupling is Kuramoto/Adler in character.</p>
+</section>
+
+</div><!-- end .page -->
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer>
+  <div class="footer-attribution">Lamees Felemban — Independent Research</div>
+  <div class="footer-attribution-sub">Harrat Lunayyir, Saudi Arabia</div>
   <div class="footer-relevance">If the coupling threshold can be constrained from monitoring data, the transition from seismic swarm to surface deformation becomes something that can be reasoned about in advance — rather than only recognised in hindsight.</div>
+  <div class="footer-note">This model draws on published constraints from the sources cited below. The catalogue used is <strong>synthetic</strong> — generated from physical equations constrained by published parameters — not an observational catalogue from the Saudi Geological Survey.</div>
   <div class="footer-citations">
-    <span>Pallister et al. (2010) · Mukhopadhyay et al. (2013) · Bercovici et al. (2013) · Kuramoto (1984) · Brodsky &amp; Farge (2026) · Blanchette et al. (2025)</span>
-    <span>Harrat Lunayyir 2009 · Interactive Model</span>
+    Pallister, J.S. et al. (2010). Broad accommodation of rift-related extension recorded by dyke intrusion in Saudi Arabia. <em>Nature Geoscience</em>, 3, 705–712.<br>
+    Mukhopadhyay, B. et al. (2013). Seismic data analysis for the 2009 Harrat Lunayyir earthquake swarm. <em>Geomatics, Natural Hazards and Risk</em>, 4(1), 14–42.<br>
+    Hansen, S.E. et al. (2013). Seismic evidence for a pre-existing subduction channel beneath Harrat Lunayyir. <em>JGR Solid Earth</em>, 118, 1–13.<br>
+    Kuramoto, Y. (1984). <em>Chemical Oscillations, Waves, and Turbulence</em>. Springer.<br>
+    Strogatz, S.H. (2000). From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators. <em>Physica D</em>, 143, 1–20.<br>
+    Bercovici, D., Jellinek, A.M., Michaut, C., Roman, D.C. &amp; Morse, R. (2013). Volcanic tremors and magma wagging. <em>Geophysical Journal International</em>, 195(2), 1001–1022.<br>
+    Brodsky, E.E. &amp; Farge, G. (2026). How earthquakes organize stress. <em>PNAS</em>, 123(6), e2530754123.<br>
+    Blanchette, A., Klemperer, S.L., Mooney, W.D. &amp; Sehli, T. (2025). Migration of seismicity beneath Harrat Lunayyir. <em>Seismica</em>, 4(1), 1148.
   </div>
 </footer>
 
@@ -517,11 +900,11 @@ function updateClock() {
   if (el) el.textContent = 't = ' + Math.round(simT) + ' h';
 }
 
-// Get canvas context by id — purely uses attribute dimensions
+// Get canvas context by id
 function ctx(id) {
   var el = document.getElementById(id);
   var c  = el.getContext('2d');
-  var W  = el.width;   // always the attribute value, never 0
+  var W  = el.width;
   var H  = el.height;
   c.clearRect(0, 0, W, H);
   return { c: c, W: W, H: H };
@@ -541,7 +924,7 @@ var S2  = '#111827';
 var S3  = '#142035';
 var BD  = '#1a2a40';
 
-// ---- STATIC CRACK POSITIONS (for rock texture) ----
+// ---- STATIC CRACK POSITIONS ----
 var CRACKS = (function() {
   var s = 99, arr = [];
   function r() { s = (1664525 * s + 1013904223) >>> 0; return s / 0x100000000; }
@@ -550,28 +933,23 @@ var CRACKS = (function() {
 })();
 
 // ---- SIMULATION STATE ----
-var th_m    = 0;          // master phase (radians, unwrapped)
-var th_c    = Math.PI/4;  // slave phase
-var dth_prv = 0;          // previous master dtheta/dt (for damping)
-var simT    = 0;          // elapsed simulation time (hours)
-var DT      = 0.5;        // timestep (hours)
+var th_m    = 0;
+var th_c    = Math.PI/4;
+var dth_prv = 0;
+var simT    = 0;
+var DT      = 0.5;
 var frame   = 0;
-
-var NB      = 14;                          // number of crustal bars
-var subs    = new Float32Array(NB);        // permanent subsidence 0..1
-var fls     = new Float32Array(NB);        // snap flash timer 0..1
+var NB      = 14;
+var subs    = new Float32Array(NB);
+var fls     = new Float32Array(NB);
 var snaps   = 0;
-
-// Animation control
 var paused  = false;
 var animId  = null;
 
-// Pore-pressure modulator
 function pore(t) {
   return t <= 0 ? 0 : Math.exp(-t / 1500) * (1 - Math.exp(-t / 80));
 }
 
-// Read current slider values
 function P() {
   return {
     Tw: +document.getElementById('sT').value,
@@ -583,7 +961,6 @@ function P() {
   };
 }
 
-// K/Kc ratio
 function KKc(p) {
   var om = 2 * Math.PI / p.Tw;
   var oc = om * (1 + p.dl);
@@ -591,33 +968,21 @@ function KKc(p) {
   return Kc > 1e-9 ? p.K / Kc : 999;
 }
 
-// ---- ODE STEP ----
 function step() {
   var p   = P();
   var om  = 2 * Math.PI / p.Tw;
   var oc  = om * (1 + p.dl);
   var c   = pore(simT);
-
-  // Master: Bernoulli forcing + velocity damping
   var bern = p.M * p.M * Math.sin(2 * th_m) * 0.5;
   var dtm  = om + bern - p.et * dth_prv + p.sg * (Math.random() - 0.5);
-
-  // Slave: Adler equation
   var dtc  = oc + p.K * c * Math.sin(th_m - th_c) + p.sg * 0.7 * (Math.random() - 0.5);
-
   th_m    += dtm * DT;
   th_c    += dtc * DT;
   dth_prv  = dtm;
   simT    += DT;
-
   var lock = 0.5 * (1 + Math.cos(th_m - th_c));
-  var r    = 0.5 * Math.hypot(
-    Math.cos(th_m) + Math.cos(th_c),
-    Math.sin(th_m) + Math.sin(th_c)
-  );
+  var r    = 0.5 * Math.hypot(Math.cos(th_m) + Math.cos(th_c), Math.sin(th_m) + Math.sin(th_c));
   var ratio = KKc(p);
-
-  // Update bars
   for (var i = 0; i < NB; i++) {
     fls[i] = Math.max(0, fls[i] - 0.055);
     var prob = lock * c * (0.35 + 0.65 * Math.max(0, Math.sin(th_c + i * 0.38)));
@@ -627,14 +992,12 @@ function step() {
       snaps++;
     }
   }
-
   return { p: p, lock: lock, r: r, ratio: ratio, c: c };
 }
 
 // ---- UPDATE STATUS BAR ----
 var lastStatusUpdate = 0;
 var lastStateText = '';
-
 function updateStatus(r, ratio) {
   function set(vid, scid, val, cls) {
     document.getElementById(vid).textContent = val;
@@ -643,13 +1006,10 @@ function updateStatus(r, ratio) {
   var rCls = ratio >= 1.5 ? 'ok' : ratio >= 1 ? 'warn' : 'bad';
   set('sv0', 'sc0', ratio < 99 ? ratio.toFixed(2) : '∞', rCls);
   set('sv1', 'sc1', r.toFixed(2), r > 0.6 ? 'ok' : r > 0.3 ? 'warn' : 'bad');
-
-  // Plain-language synchronisation description
   var syncDesc = r > 0.6 ? 'Crust moving in step with the magma'
                : r > 0.3 ? 'Partial — crust intermittently following'
                : 'Crust responding erratically';
   document.getElementById('ss1').textContent = syncDesc;
-
   var st = ratio < 1
     ? ['SUBCRITICAL', 'Below threshold — crust ignores the magma rhythm', 'bad']
     : ratio < 1.5
@@ -659,374 +1019,24 @@ function updateStatus(r, ratio) {
   document.getElementById('ss2').textContent = st[1];
   document.getElementById('sc2').className   = 'sc ' + st[2];
   document.getElementById('sv3').textContent = snaps;
-
-  // Throttle aria-live updates: only update the live region text when state changes
   var now = Date.now();
   var stateText = st[0] + ', r=' + r.toFixed(1) + ', snaps=' + snaps;
   if (stateText !== lastStateText && (now - lastStatusUpdate > 3000)) {
     lastStatusUpdate = now;
     lastStateText = stateText;
-    // The status bar has aria-live, so text changes are announced
   }
 }
 
-// ============================================================
-// DRAW FUNCTIONS — all use fixed canvas dimensions
-// ============================================================
+// ---- DRAW FUNCTIONS ----
+function drawMaster(p){var v=ctx('cM'),c=v.c,W=v.W,H=v.H;c.fillStyle=S2;c.fillRect(0,0,W,H);var px=W/2,py=H*0.10,L=H*0.62,ang=Math.sin(th_m)*0.68,bx=px+Math.sin(ang)*L,by=py+Math.cos(ang)*L,R=Math.min(W,H)*0.095;c.strokeStyle='rgba(36,56,88,0.5)';c.lineWidth=0.8;c.setLineDash([3,5]);c.beginPath();c.arc(px,py,L,Math.PI/2-0.72,Math.PI/2+0.72);c.stroke();c.setLineDash([]);c.fillStyle=BD;c.fillRect(px-14,0,28,py+5);c.beginPath();c.arc(px,py,6,0,Math.PI*2);c.fillStyle='#2a3f60';c.fill();c.strokeStyle='rgba(140,170,210,0.55)';c.lineWidth=2;c.beginPath();c.moveTo(px,py);c.lineTo(bx,by);c.stroke();var gl=c.createRadialGradient(bx,by,0,bx,by,R*2.6);gl.addColorStop(0,'rgba(240,98,26,0.30)');gl.addColorStop(1,'rgba(240,98,26,0)');c.beginPath();c.arc(bx,by,R*2.6,0,Math.PI*2);c.fillStyle=gl;c.fill();var g=c.createRadialGradient(bx-R*0.32,by-R*0.32,0,bx,by,R);g.addColorStop(0,'#ffaa3a');g.addColorStop(0.5,'#d03308');g.addColorStop(1,'#6a1000');c.beginPath();c.arc(bx,by,R,0,Math.PI*2);c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,100,30,0.45)';c.lineWidth=1.2;c.stroke();for(var i=0;i<6;i++){var ba=(i/6)*Math.PI*2+frame*0.05;c.beginPath();c.arc(bx+R*0.72*Math.cos(ba),by+R*0.72*Math.sin(ba),2.5,0,Math.PI*2);c.fillStyle='rgba(31,184,200,'+(0.30+0.22*Math.sin(ba+frame*0.08))+')';c.fill();}c.font='11px monospace';c.fillStyle='rgba(240,98,26,0.75)';c.textAlign='center';c.fillText('Magma Column  (Master)',W/2,H-16);c.fillStyle=MU2;c.fillText('T='+p.Tw+'h   M='+p.M.toFixed(2)+'   η='+p.et.toFixed(3),W/2,H-3);}
 
-// ---- MASTER PENDULUM ----
-function drawMaster(p) {
-  var v = ctx('cM'), c = v.c, W = v.W, H = v.H;
+function drawDike(){var v=ctx('cD'),c=v.c,W=v.W,H=v.H;c.fillStyle='#0a1422';c.fillRect(0,0,W,H);var cx=W/2,dw=W*0.09,dsp=Math.sin(th_m)*dw*0.55;c.strokeStyle='rgba(36,56,88,0.42)';c.lineWidth=0.7;CRACKS.forEach(function(cr){var x=cr.x*W,y=cr.y*H,l=cr.l*W;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(cr.a)*l,y+Math.sin(cr.a)*l);c.stroke();});var au=c.createLinearGradient(cx-dw*3,0,cx+dw*3,0);au.addColorStop(0,'rgba(240,98,26,0)');au.addColorStop(0.42,'rgba(240,98,26,0.08)');au.addColorStop(0.58,'rgba(240,98,26,0.08)');au.addColorStop(1,'rgba(240,98,26,0)');c.fillStyle=au;c.fillRect(cx-dw*3+dsp,0,dw*6,H);var dg=c.createLinearGradient(cx-dw,0,cx+dw,0);dg.addColorStop(0,'rgba(85,16,0,0.82)');dg.addColorStop(0.5,'rgba(232,90,14,0.96)');dg.addColorStop(1,'rgba(85,16,0,0.82)');c.fillStyle=dg;c.fillRect(cx-dw+dsp,0,dw*2,H);for(var i=0;i<5;i++){var ph=((frame*0.010+i*0.20)%1),fy=H*(1-ph),al=Math.sin(ph*Math.PI)*0.82;c.strokeStyle='rgba(255,155,45,'+al+')';c.fillStyle='rgba(255,155,45,'+al+')';c.lineWidth=1.5;c.beginPath();c.moveTo(cx+dsp,fy+9);c.lineTo(cx+dsp,fy-9);c.stroke();c.beginPath();c.moveTo(cx+dsp,fy-11);c.lineTo(cx+dsp-4,fy-5);c.lineTo(cx+dsp+4,fy-5);c.closePath();c.fill();}for(var i=0;i<4;i++){var y=H*(0.12+i*0.22),puls=Math.max(0,Math.sin(th_m+i*0.6)),len=W*0.15*puls,al2=0.42+0.52*puls;c.strokeStyle='rgba(240,98,26,'+al2+')';c.fillStyle='rgba(240,98,26,'+al2+')';c.lineWidth=2;c.beginPath();c.moveTo(cx-dw+dsp,y);c.lineTo(cx-dw+dsp-len,y);c.stroke();if(len>5){c.beginPath();c.moveTo(cx-dw+dsp-len-5,y);c.lineTo(cx-dw+dsp-len+4,y-4);c.lineTo(cx-dw+dsp-len+4,y+4);c.closePath();c.fill();}c.beginPath();c.moveTo(cx+dw+dsp,y);c.lineTo(cx+dw+dsp+len,y);c.stroke();if(len>5){c.beginPath();c.moveTo(cx+dw+dsp+len+5,y);c.lineTo(cx+dw+dsp+len-4,y-4);c.lineTo(cx+dw+dsp+len-4,y+4);c.closePath();c.fill();}}c.strokeStyle='rgba(31,184,200,0.42)';c.lineWidth=1.3;[-1,1].forEach(function(s){c.beginPath();var started=false;for(var x=cx+s*(dw+2)+dsp;s===1?x<W-3:x>3;x+=s*2){var d=Math.abs(x-cx)-dw,amp=13*Math.exp(-d*0.016),y=H*0.5+amp*Math.sin(th_m*3-d*0.07);if(!started){c.moveTo(x,y);started=true;}else c.lineTo(x,y);}c.stroke();});c.font='10px monospace';c.fillStyle='rgba(240,98,26,0.60)';c.textAlign='center';c.fillText('Dike cross-section  ·  u = '+(Math.abs(dsp)/dw*100).toFixed(0)+'%',W/2,H-4);}
 
-  // background
-  c.fillStyle = S2; c.fillRect(0, 0, W, H);
+function drawSlave(r,ratio){var v=ctx('cS'),c=v.c,W=v.W,H=v.H;c.fillStyle=S2;c.fillRect(0,0,W,H);var px=W/2,py=H*0.10,L=H*0.62,ang=Math.sin(th_c)*0.68,bx=px+Math.sin(ang)*L,by=py+Math.cos(ang)*L,R=Math.min(W,H)*0.095,syn=ratio>=1,lck=0.5*(1+Math.cos(th_m-th_c));c.strokeStyle='rgba(36,56,88,0.5)';c.lineWidth=0.8;c.setLineDash([3,5]);c.beginPath();c.arc(px,py,L,Math.PI/2-0.72,Math.PI/2+0.72);c.stroke();c.setLineDash([]);if(syn){c.strokeStyle='rgba(34,201,122,'+(0.12+0.20*lck)+')';c.lineWidth=1;c.setLineDash([4,4]);c.beginPath();c.moveTo(0,py);c.lineTo(W,py);c.stroke();c.setLineDash([]);}c.fillStyle=BD;c.fillRect(px-14,0,28,py+5);c.beginPath();c.arc(px,py,6,0,Math.PI*2);c.fillStyle='#1a3550';c.fill();c.strokeStyle=syn?'rgba(31,184,200,0.50)':'rgba(74,96,128,0.45)';c.lineWidth=2;c.beginPath();c.moveTo(px,py);c.lineTo(bx,by);c.stroke();var gc2=c.createRadialGradient(bx,by,0,bx,by,R*2.5);gc2.addColorStop(0,syn?'rgba(31,184,200,0.28)':'rgba(74,96,128,0.16)');gc2.addColorStop(1,'rgba(0,0,0,0)');c.beginPath();c.arc(bx,by,R*2.5,0,Math.PI*2);c.fillStyle=gc2;c.fill();var g=c.createRadialGradient(bx-R*0.30,by-R*0.30,0,bx,by,R);g.addColorStop(0,syn?'rgba(77,216,232,0.95)':'rgba(100,130,170,0.85)');g.addColorStop(1,syn?'rgba(14,120,145,0.90)':'rgba(42,60,98,0.80)');c.beginPath();c.arc(bx,by,R,0,Math.PI*2);c.fillStyle=g;c.fill();c.strokeStyle=syn?'rgba(31,184,200,0.50)':'rgba(100,130,170,0.32)';c.lineWidth=1.5;c.stroke();if(syn&&lck>0.72){c.strokeStyle='rgba(245,200,66,'+((lck-0.72)*3.5)+')';c.lineWidth=1.2;for(var i=0;i<4;i++){var a=i*1.1+frame*0.04;c.beginPath();c.moveTo(bx+Math.cos(a)*R*0.28,by+Math.sin(a)*R*0.28);c.lineTo(bx+Math.cos(a)*R*0.90,by+Math.sin(a)*R*0.90);c.stroke();}}c.font='11px monospace';c.fillStyle=syn?'rgba(31,184,200,0.78)':'rgba(74,96,128,0.65)';c.textAlign='center';c.fillText('Brittle Crust  (Slave)',W/2,H-16);c.fillStyle=MU2;c.fillText('K/Kc='+ratio.toFixed(2)+'   r='+r.toFixed(2)+'   '+(syn?'PHASE-LOCKED':'drifting'),W/2,H-3);}
 
-  var px = W / 2, py = H * 0.10;
-  var L  = H * 0.62;
-  var ang = Math.sin(th_m) * 0.68;   // pendulum angle (rad)
-  var bx  = px + Math.sin(ang) * L;
-  var by  = py + Math.cos(ang) * L;
-  var R   = Math.min(W, H) * 0.095;
+function drawBars(ratio){var v=ctx('cB'),c=v.c,W=v.W,H=v.H;c.fillStyle='#0a1422';c.fillRect(0,0,W,H);var pL=6,pR=6,pT=16,pB=24,pw=W-pL-pR,ph=H-pT-pB,bw=pw/NB,syn=ratio>=1;c.strokeStyle='rgba(50,75,110,0.55)';c.lineWidth=1;c.beginPath();c.moveTo(pL,pT);c.lineTo(pL+pw,pT);c.stroke();c.font='9px monospace';c.fillStyle='rgba(50,75,110,0.55)';c.textAlign='left';c.fillText('Surface',pL+2,pT-4);for(var i=0;i<NB;i++){var x=pL+i*bw+1,bwi=bw-3,phi=th_c+i*0.40*(syn?0.22:0.90),dyn=0.28+0.28*Math.max(0,Math.sin(phi)),perm=subs[i]*0.50,total=Math.min(0.94,perm+dyn*0.48),barH=total*ph,permH=perm*ph,dynH=barH-permH,yTop=pT+ph-barH;if(permH>1){var pg=c.createLinearGradient(0,pT+ph-permH,0,pT+ph);pg.addColorStop(0,syn?'rgba(8,72,92,0.88)':'rgba(36,56,90,0.72)');pg.addColorStop(1,syn?'rgba(4,36,55,0.96)':'rgba(18,32,62,0.90)');c.fillStyle=pg;c.fillRect(x,pT+ph-permH,bwi,permH);}if(dynH>1){var fl=fls[i],dc=fl>0.3?'rgba(245,200,66,'+(fl*0.85)+')':syn?'rgba(31,184,200,'+(0.32+dyn*0.45)+')':'rgba(74,96,128,'+(0.25+dyn*0.32)+')';c.fillStyle=dc;c.fillRect(x,pT+ph-barH,bwi,dynH);}if(barH>2){c.fillStyle=fls[i]>0.3?'rgba(245,200,66,'+fls[i]+')':syn?'rgba(77,216,232,0.88)':'rgba(100,130,170,0.50)';c.fillRect(x,yTop,bwi,2);}if(fls[i]>0.4){var fg=c.createRadialGradient(x+bwi/2,yTop,0,x+bwi/2,yTop,bwi*1.9);fg.addColorStop(0,'rgba(245,200,66,'+(fls[i]*0.60)+')');fg.addColorStop(1,'rgba(245,200,66,0)');c.beginPath();c.arc(x+bwi/2,yTop,bwi*1.9,0,Math.PI*2);c.fillStyle=fg;c.fill();}}c.font='9px monospace';c.fillStyle='rgba(31,184,200,0.55)';c.textAlign='center';c.fillText('bright = live oscillation   ·   dark base = permanent subsidence',W/2,H-6);c.fillStyle='rgba(245,200,66,0.65)';c.textAlign='right';c.fillText(snaps+' snaps',W-pR,H-6);}
 
-  // swing arc guide
-  c.strokeStyle = 'rgba(36,56,88,0.5)';
-  c.lineWidth   = 0.8;
-  c.setLineDash([3, 5]);
-  c.beginPath();
-  c.arc(px, py, L, Math.PI/2 - 0.72, Math.PI/2 + 0.72);
-  c.stroke();
-  c.setLineDash([]);
-
-  // pivot mount
-  c.fillStyle = BD;
-  c.fillRect(px - 14, 0, 28, py + 5);
-  c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2);
-  c.fillStyle = '#2a3f60'; c.fill();
-
-  // rod
-  c.strokeStyle = 'rgba(140,170,210,0.55)';
-  c.lineWidth   = 2;
-  c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
-
-  // bob outer glow
-  var gl = c.createRadialGradient(bx, by, 0, bx, by, R * 2.6);
-  gl.addColorStop(0, 'rgba(240,98,26,0.30)');
-  gl.addColorStop(1, 'rgba(240,98,26,0)');
-  c.beginPath(); c.arc(bx, by, R * 2.6, 0, Math.PI * 2);
-  c.fillStyle = gl; c.fill();
-
-  // bob — magma sphere
-  var g = c.createRadialGradient(bx - R*0.32, by - R*0.32, 0, bx, by, R);
-  g.addColorStop(0, '#ffaa3a');
-  g.addColorStop(0.5, '#d03308');
-  g.addColorStop(1, '#6a1000');
-  c.beginPath(); c.arc(bx, by, R, 0, Math.PI * 2);
-  c.fillStyle = g; c.fill();
-  c.strokeStyle = 'rgba(255,100,30,0.45)';
-  c.lineWidth   = 1.2;
-  c.stroke();
-
-  // gas bubble ring around bob
-  for (var i = 0; i < 6; i++) {
-    var ba = (i / 6) * Math.PI * 2 + frame * 0.05;
-    c.beginPath();
-    c.arc(bx + R * 0.72 * Math.cos(ba), by + R * 0.72 * Math.sin(ba), 2.5, 0, Math.PI * 2);
-    c.fillStyle = 'rgba(31,184,200,' + (0.30 + 0.22 * Math.sin(ba + frame * 0.08)) + ')';
-    c.fill();
-  }
-
-  // labels
-  c.font      = '11px monospace';
-  c.fillStyle = 'rgba(240,98,26,0.75)';
-  c.textAlign = 'center';
-  c.fillText('Magma Column  (Master)', W/2, H - 16);
-  c.fillStyle = MU2;
-  c.fillText('T=' + p.Tw + 'h   M=' + p.M.toFixed(2) + '   η=' + p.et.toFixed(3), W/2, H - 3);
-}
-
-// ---- DIKE CROSS-SECTION ----
-function drawDike() {
-  var v = ctx('cD'), c = v.c, W = v.W, H = v.H;
-
-  c.fillStyle = '#0a1422'; c.fillRect(0, 0, W, H);
-
-  var cx  = W / 2;
-  var dw  = W * 0.09;
-  var dsp = Math.sin(th_m) * dw * 0.55;
-
-  // rock cracks
-  c.strokeStyle = 'rgba(36,56,88,0.42)';
-  c.lineWidth   = 0.7;
-  CRACKS.forEach(function(cr) {
-    var x = cr.x * W, y = cr.y * H, l = cr.l * W;
-    c.beginPath();
-    c.moveTo(x, y);
-    c.lineTo(x + Math.cos(cr.a) * l, y + Math.sin(cr.a) * l);
-    c.stroke();
-  });
-
-  // dike aura
-  var au = c.createLinearGradient(cx - dw*3, 0, cx + dw*3, 0);
-  au.addColorStop(0,   'rgba(240,98,26,0)');
-  au.addColorStop(0.42,'rgba(240,98,26,0.08)');
-  au.addColorStop(0.58,'rgba(240,98,26,0.08)');
-  au.addColorStop(1,   'rgba(240,98,26,0)');
-  c.fillStyle = au;
-  c.fillRect(cx - dw*3 + dsp, 0, dw*6, H);
-
-  // dike body
-  var dg = c.createLinearGradient(cx - dw, 0, cx + dw, 0);
-  dg.addColorStop(0,   'rgba(85,16,0,0.82)');
-  dg.addColorStop(0.5, 'rgba(232,90,14,0.96)');
-  dg.addColorStop(1,   'rgba(85,16,0,0.82)');
-  c.fillStyle = dg;
-  c.fillRect(cx - dw + dsp, 0, dw * 2, H);
-
-  // upward flow arrows
-  for (var i = 0; i < 5; i++) {
-    var ph = ((frame * 0.010 + i * 0.20) % 1);
-    var fy = H * (1 - ph);
-    var al = Math.sin(ph * Math.PI) * 0.82;
-    c.strokeStyle = 'rgba(255,155,45,' + al + ')';
-    c.fillStyle   = 'rgba(255,155,45,' + al + ')';
-    c.lineWidth   = 1.5;
-    c.beginPath(); c.moveTo(cx + dsp, fy + 9); c.lineTo(cx + dsp, fy - 9); c.stroke();
-    c.beginPath();
-    c.moveTo(cx + dsp, fy - 11);
-    c.lineTo(cx + dsp - 4, fy - 5);
-    c.lineTo(cx + dsp + 4, fy - 5);
-    c.closePath(); c.fill();
-  }
-
-  // lateral push arrows (bulldozer)
-  for (var i = 0; i < 4; i++) {
-    var y    = H * (0.12 + i * 0.22);
-    var puls = Math.max(0, Math.sin(th_m + i * 0.6));
-    var len  = W * 0.15 * puls;
-    var al2  = 0.42 + 0.52 * puls;
-
-    c.strokeStyle = 'rgba(240,98,26,' + al2 + ')';
-    c.fillStyle   = 'rgba(240,98,26,' + al2 + ')';
-    c.lineWidth   = 2;
-
-    // left
-    c.beginPath(); c.moveTo(cx - dw + dsp, y); c.lineTo(cx - dw + dsp - len, y); c.stroke();
-    if (len > 5) {
-      c.beginPath();
-      c.moveTo(cx - dw + dsp - len - 5, y);
-      c.lineTo(cx - dw + dsp - len + 4, y - 4);
-      c.lineTo(cx - dw + dsp - len + 4, y + 4);
-      c.closePath(); c.fill();
-    }
-    // right
-    c.beginPath(); c.moveTo(cx + dw + dsp, y); c.lineTo(cx + dw + dsp + len, y); c.stroke();
-    if (len > 5) {
-      c.beginPath();
-      c.moveTo(cx + dw + dsp + len + 5, y);
-      c.lineTo(cx + dw + dsp + len - 4, y - 4);
-      c.lineTo(cx + dw + dsp + len - 4, y + 4);
-      c.closePath(); c.fill();
-    }
-  }
-
-  // pressure waves (piston)
-  c.strokeStyle = 'rgba(31,184,200,0.42)';
-  c.lineWidth   = 1.3;
-  [-1, 1].forEach(function(s) {
-    c.beginPath();
-    var started = false;
-    for (var x = cx + s * (dw + 2) + dsp; s === 1 ? x < W - 3 : x > 3; x += s * 2) {
-      var d   = Math.abs(x - cx) - dw;
-      var amp = 13 * Math.exp(-d * 0.016);
-      var y   = H * 0.5 + amp * Math.sin(th_m * 3 - d * 0.07);
-      if (!started) { c.moveTo(x, y); started = true; }
-      else c.lineTo(x, y);
-    }
-    c.stroke();
-  });
-
-  // label
-  c.font      = '10px monospace';
-  c.fillStyle = 'rgba(240,98,26,0.60)';
-  c.textAlign = 'center';
-  c.fillText(
-    'Dike cross-section  ·  u = ' + (Math.abs(dsp) / dw * 100).toFixed(0) + '%',
-    W / 2, H - 4
-  );
-}
-
-// ---- SLAVE PENDULUM ----
-function drawSlave(r, ratio) {
-  var v = ctx('cS'), c = v.c, W = v.W, H = v.H;
-
-  c.fillStyle = S2; c.fillRect(0, 0, W, H);
-
-  var px  = W / 2, py = H * 0.10;
-  var L   = H * 0.62;
-  var ang = Math.sin(th_c) * 0.68;
-  var bx  = px + Math.sin(ang) * L;
-  var by  = py + Math.cos(ang) * L;
-  var R   = Math.min(W, H) * 0.095;
-  var syn = ratio >= 1;
-  var lck = 0.5 * (1 + Math.cos(th_m - th_c));
-
-  // arc guide
-  c.strokeStyle = 'rgba(36,56,88,0.5)';
-  c.lineWidth   = 0.8;
-  c.setLineDash([3, 5]);
-  c.beginPath(); c.arc(px, py, L, Math.PI/2 - 0.72, Math.PI/2 + 0.72);
-  c.stroke(); c.setLineDash([]);
-
-  // coupling hint line
-  if (syn) {
-    c.strokeStyle = 'rgba(34,201,122,' + (0.12 + 0.20 * lck) + ')';
-    c.lineWidth   = 1;
-    c.setLineDash([4, 4]);
-    c.beginPath(); c.moveTo(0, py); c.lineTo(W, py); c.stroke();
-    c.setLineDash([]);
-  }
-
-  // pivot
-  c.fillStyle = BD; c.fillRect(px - 14, 0, 28, py + 5);
-  c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2);
-  c.fillStyle = '#1a3550'; c.fill();
-
-  // rod
-  c.strokeStyle = syn ? 'rgba(31,184,200,0.50)' : 'rgba(74,96,128,0.45)';
-  c.lineWidth   = 2;
-  c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
-
-  // bob glow
-  var gc2 = c.createRadialGradient(bx, by, 0, bx, by, R * 2.5);
-  gc2.addColorStop(0, syn ? 'rgba(31,184,200,0.28)' : 'rgba(74,96,128,0.16)');
-  gc2.addColorStop(1, 'rgba(0,0,0,0)');
-  c.beginPath(); c.arc(bx, by, R * 2.5, 0, Math.PI * 2);
-  c.fillStyle = gc2; c.fill();
-
-  // bob
-  var g = c.createRadialGradient(bx - R*0.30, by - R*0.30, 0, bx, by, R);
-  g.addColorStop(0, syn ? 'rgba(77,216,232,0.95)' : 'rgba(100,130,170,0.85)');
-  g.addColorStop(1, syn ? 'rgba(14,120,145,0.90)' : 'rgba(42,60,98,0.80)');
-  c.beginPath(); c.arc(bx, by, R, 0, Math.PI * 2);
-  c.fillStyle = g; c.fill();
-  c.strokeStyle = syn ? 'rgba(31,184,200,0.50)' : 'rgba(100,130,170,0.32)';
-  c.lineWidth   = 1.5; c.stroke();
-
-  // crack lines when near snap
-  if (syn && lck > 0.72) {
-    c.strokeStyle = 'rgba(245,200,66,' + ((lck - 0.72) * 3.5) + ')';
-    c.lineWidth   = 1.2;
-    for (var i = 0; i < 4; i++) {
-      var a = i * 1.1 + frame * 0.04;
-      c.beginPath();
-      c.moveTo(bx + Math.cos(a) * R * 0.28, by + Math.sin(a) * R * 0.28);
-      c.lineTo(bx + Math.cos(a) * R * 0.90, by + Math.sin(a) * R * 0.90);
-      c.stroke();
-    }
-  }
-
-  // labels
-  c.font      = '11px monospace';
-  c.fillStyle = syn ? 'rgba(31,184,200,0.78)' : 'rgba(74,96,128,0.65)';
-  c.textAlign = 'center';
-  c.fillText('Brittle Crust  (Slave)', W/2, H - 16);
-  c.fillStyle = MU2;
-  c.fillText(
-    'K/Kc=' + ratio.toFixed(2) + '   r=' + r.toFixed(2) +
-    '   ' + (syn ? 'PHASE-LOCKED' : 'drifting'),
-    W/2, H - 3
-  );
-}
-
-// ---- CRUSTAL BARS ----
-function drawBars(ratio) {
-  var v = ctx('cB'), c = v.c, W = v.W, H = v.H;
-
-  c.fillStyle = '#0a1422'; c.fillRect(0, 0, W, H);
-
-  var pL = 6, pR = 6, pT = 16, pB = 24;
-  var pw = W - pL - pR;
-  var ph = H - pT - pB;
-  var bw = pw / NB;
-  var syn = ratio >= 1;
-
-  // surface line
-  c.strokeStyle = 'rgba(50,75,110,0.55)';
-  c.lineWidth   = 1;
-  c.beginPath(); c.moveTo(pL, pT); c.lineTo(pL + pw, pT); c.stroke();
-  c.font      = '9px monospace';
-  c.fillStyle = 'rgba(50,75,110,0.55)';
-  c.textAlign = 'left';
-  c.fillText('Surface', pL + 2, pT - 4);
-
-  for (var i = 0; i < NB; i++) {
-    var x   = pL + i * bw + 1;
-    var bwi = bw - 3;
-
-    // dynamic component driven by slave phase
-    var phi = th_c + i * 0.40 * (syn ? 0.22 : 0.90);
-    var dyn = 0.28 + 0.28 * Math.max(0, Math.sin(phi));  // 0.28 .. 0.56
-
-    // height fractions
-    var perm  = subs[i] * 0.50;
-    var total = Math.min(0.94, perm + dyn * 0.48);
-    var barH  = total * ph;
-    var permH = perm  * ph;
-    var dynH  = barH  - permH;
-    var yTop  = pT + ph - barH;
-
-    // permanent subsidence (dark, static)
-    if (permH > 1) {
-      var pg = c.createLinearGradient(0, pT + ph - permH, 0, pT + ph);
-      pg.addColorStop(0, syn ? 'rgba(8,72,92,0.88)'   : 'rgba(36,56,90,0.72)');
-      pg.addColorStop(1, syn ? 'rgba(4,36,55,0.96)'   : 'rgba(18,32,62,0.90)');
-      c.fillStyle = pg;
-      c.fillRect(x, pT + ph - permH, bwi, permH);
-    }
-
-    // dynamic portion (bright, oscillating)
-    if (dynH > 1) {
-      var fl  = fls[i];
-      var dc  = fl > 0.3
-        ? 'rgba(245,200,66,' + (fl * 0.85) + ')'
-        : syn
-        ? 'rgba(31,184,200,' + (0.32 + dyn * 0.45) + ')'
-        : 'rgba(74,96,128,' + (0.25 + dyn * 0.32) + ')';
-      c.fillStyle = dc;
-      c.fillRect(x, pT + ph - barH, bwi, dynH);
-    }
-
-    // top cap
-    if (barH > 2) {
-      c.fillStyle = fls[i] > 0.3
-        ? 'rgba(245,200,66,' + fls[i] + ')'
-        : syn ? 'rgba(77,216,232,0.88)' : 'rgba(100,130,170,0.50)';
-      c.fillRect(x, yTop, bwi, 2);
-    }
-
-    // snap flash halo
-    if (fls[i] > 0.4) {
-      var fg = c.createRadialGradient(x + bwi/2, yTop, 0, x + bwi/2, yTop, bwi * 1.9);
-      fg.addColorStop(0, 'rgba(245,200,66,' + (fls[i] * 0.60) + ')');
-      fg.addColorStop(1, 'rgba(245,200,66,0)');
-      c.beginPath(); c.arc(x + bwi/2, yTop, bwi * 1.9, 0, Math.PI * 2);
-      c.fillStyle = fg; c.fill();
-    }
-  }
-
-  // footer labels
-  c.font      = '9px monospace';
-  c.fillStyle = 'rgba(31,184,200,0.55)';
-  c.textAlign = 'center';
-  c.fillText('bright = live oscillation   ·   dark base = permanent subsidence', W/2, H - 6);
-  c.fillStyle = 'rgba(245,200,66,0.65)';
-  c.textAlign = 'right';
-  c.fillText(snaps + ' snaps', W - pR, H - 6);
-}
-
-// ============================================================
-// MAIN ANIMATION LOOP
-// ============================================================
+// ---- MAIN LOOP ----
 function loop() {
   if (!paused) {
     var s = step();
@@ -1041,29 +1051,19 @@ function loop() {
   animId = requestAnimationFrame(loop);
 }
 
-// ---- RESET SIMULATION STATE ----
+// ---- RESET ----
 function resetSim() {
-  th_m    = 0;
-  th_c    = Math.PI / 4;
-  dth_prv = 0;
-  simT    = 0;
-  frame   = 0;
-  snaps   = 0;
+  th_m = 0; th_c = Math.PI/4; dth_prv = 0; simT = 0; frame = 0; snaps = 0;
   for (var i = 0; i < NB; i++) { subs[i] = 0; fls[i] = 0; }
   updateClock();
 }
 
-// ---- PRESET DEFINITIONS ----
-// Computed K/Kc values:
-//   Quiet:  K=0.01, Tw=120, dl=20% => K/Kc = 0.48 (SUBCRITICAL)
-//   Near:   K=0.02, Tw=120, dl=15% => K/Kc = 1.27 (NEAR-CRITICAL)
-//   Strong: K=0.35, Tw=280, dl=3%  => K/Kc = 259.95 (SYNCHRONISED)
+// ---- PRESETS ----
 var PRESETS = {
   quiet:  { sT: 120, sM: 0.04, sE: 0.040, sK: 0.01, sD: 20, sN: 0.010 },
   near:   { sT: 120, sM: 0.05, sE: 0.025, sK: 0.02, sD: 15, sN: 0.012 },
   strong: { sT: 280, sM: 0.08, sE: 0.010, sK: 0.35, sD: 3,  sN: 0.008 }
 };
-
 var PRESET_DESCS = {
   quiet:  'Subcritical (K/Kc = 0.48) — coupling too weak for the crust to follow the magma rhythm. The crust oscillates at its own frequency, ignoring the intrusion pulse. This is a transient response; the pore-pressure envelope peaks around t ≈ 239 h then decays.',
   near:   'Near threshold (K/Kc = 1.27) — coupling is just above critical. The crust intermittently locks on and drifts away, producing sporadic snap events. This is a transient response; watch the first 10–15 seconds after reset for the clearest behaviour.',
@@ -1071,45 +1071,24 @@ var PRESET_DESCS = {
 };
 
 function applyPreset(name) {
-  var p = PRESETS[name];
-  if (!p) return;
-
-  // Set slider values
+  var p = PRESETS[name]; if (!p) return;
   var ids = ['sT','sM','sE','sK','sD','sN'];
   var vids = ['vT','vM','vE','vK','vD','vN'];
-  var fmts = [
-    function(v){ return Math.round(v); },
-    function(v){ return (+v).toFixed(2); },
-    function(v){ return (+v).toFixed(3); },
-    function(v){ return (+v).toFixed(2); },
-    function(v){ return Math.round(v); },
-    function(v){ return (+v).toFixed(3); }
-  ];
-
+  var fmts = [function(v){return Math.round(v);},function(v){return(+v).toFixed(2);},function(v){return(+v).toFixed(3);},function(v){return(+v).toFixed(2);},function(v){return Math.round(v);},function(v){return(+v).toFixed(3);}];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     el.value = p[ids[i]];
     document.getElementById(vids[i]).textContent = fmts[i](p[ids[i]]);
-    // Update aria-valuetext
     el.setAttribute('aria-valuetext', el.getAttribute('aria-label') + ' ' + fmts[i](p[ids[i]]));
   }
-
-  // Reset simulation
   resetSim();
-
-  // Update description
   document.getElementById('presetDesc').textContent = PRESET_DESCS[name];
-
-  // Update active button styling
   document.getElementById('btnQuiet').classList.toggle('active', name === 'quiet');
   document.getElementById('btnNear').classList.toggle('active', name === 'near');
   document.getElementById('btnStrong').classList.toggle('active', name === 'strong');
-
-  // Resume if paused
   if (paused) togglePause();
 }
 
-// ---- PAUSE/PLAY ----
 function togglePause() {
   paused = !paused;
   var btn = document.getElementById('btnPause');
@@ -1118,52 +1097,28 @@ function togglePause() {
 }
 
 // ---- SLIDER LABELS ----
-var sliders = [
-  ['sT','vT', function(v){ return Math.round(v); }, ' hours'],
-  ['sM','vM', function(v){ return (+v).toFixed(2); }, ''],
-  ['sE','vE', function(v){ return (+v).toFixed(3); }, ''],
-  ['sK','vK', function(v){ return (+v).toFixed(2); }, ''],
-  ['sD','vD', function(v){ return Math.round(v); }, ' percent'],
-  ['sN','vN', function(v){ return (+v).toFixed(3); }, '']
-];
-sliders.forEach(function(sl) {
-  var el = document.getElementById(sl[0]);
-  var dv = document.getElementById(sl[1]);
-  var fn = sl[2];
-  var unit = sl[3];
-  if (el && dv) {
-    el.addEventListener('input', function() {
-      dv.textContent = fn(el.value);
-      el.setAttribute('aria-valuetext', fn(el.value) + unit);
-    });
-  }
-});
+var sliders = [['sT','vT',function(v){return Math.round(v);},' hours'],['sM','vM',function(v){return(+v).toFixed(2);},''],['sE','vE',function(v){return(+v).toFixed(3);},''],['sK','vK',function(v){return(+v).toFixed(2);},''],['sD','vD',function(v){return Math.round(v);},' percent'],['sN','vN',function(v){return(+v).toFixed(3);},'']];
+sliders.forEach(function(sl){var el=document.getElementById(sl[0]),dv=document.getElementById(sl[1]),fn=sl[2],unit=sl[3];if(el&&dv){el.addEventListener('input',function(){dv.textContent=fn(el.value);el.setAttribute('aria-valuetext',fn(el.value)+unit);});}});
 
-// ---- INTRO PANEL TOGGLE ----
-document.getElementById('introToggle').addEventListener('click', function() {
-  var body = document.getElementById('introBody');
-  var expanded = this.getAttribute('aria-expanded') === 'true';
-  this.setAttribute('aria-expanded', !expanded);
-  body.classList.toggle('collapsed', expanded);
-});
-
-// ---- LIMITATIONS PANEL TOGGLE ----
-document.getElementById('limitsToggle').addEventListener('click', function() {
-  var body = document.getElementById('limitsBody');
-  var expanded = this.getAttribute('aria-expanded') === 'true';
-  this.setAttribute('aria-expanded', !expanded);
-  body.classList.toggle('collapsed', expanded);
-});
-
-// ---- BUTTON EVENT LISTENERS ----
-document.getElementById('btnRestart').addEventListener('click', function() {
-  resetSim();
-  if (paused) togglePause();
-});
-document.getElementById('btnQuiet').addEventListener('click', function() { applyPreset('quiet'); });
-document.getElementById('btnNear').addEventListener('click', function() { applyPreset('near'); });
-document.getElementById('btnStrong').addEventListener('click', function() { applyPreset('strong'); });
+// ---- BUTTON LISTENERS ----
+document.getElementById('btnRestart').addEventListener('click', function(){ resetSim(); if(paused) togglePause(); });
+document.getElementById('btnQuiet').addEventListener('click', function(){ applyPreset('quiet'); });
+document.getElementById('btnNear').addEventListener('click', function(){ applyPreset('near'); });
+document.getElementById('btnStrong').addEventListener('click', function(){ applyPreset('strong'); });
 document.getElementById('btnPause').addEventListener('click', togglePause);
+
+// ---- TABS ----
+(function(){
+  var tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    });
+  });
+})();
 
 // ---- REDUCED MOTION ----
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1173,7 +1128,7 @@ if (reducedMotion.matches) {
   document.getElementById('btnPause').setAttribute('aria-label', 'Resume the animation');
 }
 
-// START — no waiting, canvas attrs are fixed so always valid
+// START
 loop();
 </script>
 </body>
